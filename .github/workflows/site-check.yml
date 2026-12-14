@@ -1,0 +1,55 @@
+name: Site check
+
+# Fetches the live site the way a browser does (compressed) and fails if a page
+# comes back empty or without its expected text. GitHub emails the repository
+# owner when a run fails.
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # once an hour
+  page_build:               # after each site update
+  workflow_dispatch:        # can also be run by hand from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch pages as a browser would
+        run: |
+          base="https://azlanomar89.github.io/scrabble-resources"
+          fail=0
+          # path | minimum bytes | text that must be present (empty for binary files)
+          while IFS='|' read -r path min text; do
+            [ -z "$path" ] && continue
+            url="$base/${path#/}"
+            ok=0
+            for attempt in 1 2 3; do
+              curl -sS --compressed --max-time 60 -o body \
+                -H "Accept-Encoding: gzip, deflate, br" \
+                -H "Cache-Control: no-cache" \
+                -w "%{http_code}" "$url?check=$RANDOM" > code || true
+              size=$(wc -c < body | tr -d ' ')
+              status=$(cat code)
+              if [ "$status" = "200" ] && [ "$size" -ge "$min" ] && { [ -z "$text" ] || grep -q "$text" body; }; then
+                ok=1; break
+              fi
+              sleep 20
+            done
+            if [ "$ok" = 1 ]; then
+              echo "OK    $url ($size bytes)"
+            else
+              echo "::error::$url returned status $status with $size bytes (expected at least $min${text:+ and the text \"$text\"})"
+              fail=1
+            fi
+          done <<'LIST'
+          /|15000|Scrabble resources
+          /anagram.html|15000|Anagram trainer
+          /rules-quiz.html|25000|Rules trainer
+          /files/rules-quick-reference.pdf|100000|
+          /thumbs/scoresheet.jpg|10000|
+          LIST
+          exit $fail
