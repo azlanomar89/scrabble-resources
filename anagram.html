@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anagram trainer · Scrabble resources</title>
-<meta name="description" content="Unscramble seven tiles into a seven-letter Scrabble word. Racks come from eight high-probability bingo stems.">
+<meta name="description" content="Unscramble the tiles into a Scrabble word. A beginner level with everyday four- and five-letter words, and an expert level with seven-letter bingos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +51,13 @@ footer a{color:var(--accent)}
 .stats span{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 .rowlabel{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:6px}
 .tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:460px}
+.levels{display:flex;gap:8px;flex-wrap:wrap}
+.level{appearance:none;font:inherit;cursor:pointer;text-align:left;flex:1 1 180px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column}
+.level b{font-family:var(--display);font-size:1.05rem}
+.level span{font-size:.88rem;color:var(--muted)}
+.level[aria-pressed="true"]{border-color:var(--accent);border-width:2.5px;padding:9px 13px}
+.level[aria-pressed="true"] b::after{content:" ✓";color:var(--accent)}
+.level:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tile,.slot{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;position:relative;font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,6vw,1.9rem);padding:0}
 .tile{appearance:none;border:0;background:var(--tile);color:var(--tile-ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16);cursor:pointer}
 .tile small{position:absolute;right:5px;bottom:2px;font-size:.6rem;font-weight:700;font-family:var(--body)}
@@ -72,10 +79,14 @@ footer a{color:var(--accent)}
   <a class="back" href="./">← Scrabble resources</a>
   <header style="display:flex;flex-direction:column;gap:10px">
     <h1>Anagram trainer</h1>
-    <p class="lede">Seven tiles, one seven-letter word. Tap the tiles or type the letters. Some racks make more than one word, and any of them counts.</p>
+    <p class="lede">Unscramble the tiles into a word. Tap the tiles or type the letters. Some racks make more than one word, and any of them counts.</p>
   </header>
 
   <div class="card">
+    <div class="levels" role="group" aria-label="Level">
+      <button class="level" type="button" data-level="easy"><b>Beginner</b><span>Everyday words, 4 or 5 tiles</span></button>
+      <button class="level" type="button" data-level="hard"><b>Expert</b><span>Seven-letter bingos</span></button>
+    </div>
     <div class="stats" aria-live="off">
       <div><b id="s-solved">0</b><span>Solved</span></div>
       <div><b id="s-streak">0</b><span>Streak</span></div>
@@ -100,17 +111,31 @@ footer a{color:var(--accent)}
   </div>
 
   <footer>
-    The racks come from the eight stems on the <a href="files/bingo-stems.pdf">Bingo stems sheet</a>: 141 racks and 442 words, all valid in Collins Scrabble Words 2024. Your score is kept on this device only.
+    Beginner has 135 racks made from everyday four- and five-letter words. Expert has 141 seven-letter racks from the eight stems on the <a href="files/bingo-stems.pdf">Bingo stems sheet</a>. Every answer is valid in Collins Scrabble Words 2024, so a beginner rack can also make a less common word. Your scores are kept on this device only, one set for each level.
   </footer>
 </div>
 <script>
-const RACKS = {"AEILNRT":["ENTRAIL","LATRINE","RATLINE","RELIANT","RETINAL","TRENAIL"],"AEINRRT":["RETRAIN","TERRAIN","TRAINER"],"AEINRST":["ANESTRI","ANTSIER","NASTIER","RATINES","RESIANT","RETAINS","RETINAS","RETSINA","STAINER","STARNIE","STEARIN"],"ABEINRT":["ATEBRIN"],"AEEINRT":["ARENITE","RETINAE","TRAINEE"],"AEIJNRT":["JANTIER","NARTJIE"],"AEINRTT":["INTREAT","ITERANT","NATTIER","NITRATE","TARTINE","TERTIAN"],"ACEINRT":["CANTIER","CERATIN","CERTAIN","CREATIN","CRINATE","NACRITE","TACRINE"],"AEHINRT":["HAIRNET","INEARTH","THERIAN"],"AEINNRT":["ENTRAIN","TRANNIE"],"AEINPRT":["INAPTER","PAINTER","PERTAIN","REPAINT"],"AEINRTU":["RUINATE","TAURINE","URANITE","URINATE"],"AEGINRT":["GRANITE","GRATINE","INGRATE","TANGIER","TEARING"],"AEINORT":["NOTAIRE","OTARINE"],"AEFINRT":["FAINTER","FENITAR"],"AEIKNRT":["KERATIN"],"ADEINRT":["ANTIRED","DETRAIN","TRAINED"],"AEIMNRT":["MERANTI","MINARET","RAIMENT"],"AEINRTW":["TAWNIER","TINWARE"],"AEIINRT":["INERTIA"],"AEIMNST":["ETAMINS","INMATES","MAINEST","MANTIES","TAMEINS","TAMINES"],"AEINPST":["PANTIES","PATINES","SAPIENT","SPINATE"],"AEIKNST":["INTAKES","KENTIAS","TANKIES"],"AEINNST":["INANEST","NANITES","STANINE","TANNIES"],"AEINSTV":["NAIVEST","NATIVES","VAINEST"],"AAEINST":["ENTASIA","TAENIAS"],"AEINSTU":["AUNTIES","SINUATE"],"AEGINST":["EASTING","EATINGS","GAINEST","GENISTA","INGATES","INGESTA","SEATING","TAGINES","TANGIES","TEASING","TSIGANE"],"ADEINST":["DESTAIN","DETAINS","INSTEAD","NIDATES","SAINTED","SATINED","STAINED"],"AEILNST":["EASTLIN","ELASTIN","ENTAILS","NAILSET","SALIENT","SALTINE","SLAINTE","STANIEL","TENAILS"],"AEINSTW":["AWNIEST","TAWNIES","WANIEST","WANTIES"],"AEFINST":["FAINEST","FANSITE","NAIFEST"],"AEINSST":["ENTASIS","NASTIES","SEITANS","SESTINA","TANSIES","TISANES"],"AEINSTX":["ANTISEX","SEXTAIN"],"AEINSTZ":["ZANIEST","ZEATINS"],"ACEINST":["ACETINS","CANIEST","CINEAST"],"AEIJNST":["JANTIES","TAJINES"],"ABEINST":["BANTIES","BASINET","BESAINT","BESTAIN"],"AEIINST":["ISATINE"],"AEHINST":["HENTAIS","SHEITAN","STHENIA"],"AEINSTT":["INSTATE","SATINET","TANTIES"],"AEEINST":["ETESIAN"],"AEINOST":["ATONIES"],"AEIRSTT":["ARTIEST","ARTISTE","ATTIRES","IRATEST","RATITES","STRIATE","TASTIER","TERTIAS"],"AAEIRST":["ARISTAE","ASTERIA","ATRESIA"],"AEGIRST":["AGISTER","AIGRETS","GAITERS","SEAGIRT","STAGIER","STRIGAE","TIRAGES","TRIAGES"],"AEIMRST":["IMARETS","MAESTRI","MAISTER","MASTIER","MISRATE","SEMITAR","SMARTIE"],"AEIRSTW":["WAISTER","WAITERS","WARIEST","WASTRIE"],"AEIORST":["OARIEST","OTARIES","ROASTIE"],"ADEIRST":["ARIDEST","ASTERID","ASTRIDE","DIASTER","DISRATE","STAIDER","STAIRED","TARDIES","TIRADES","TRADIES"],"AEIRSST":["ARSIEST","ARTSIES","SAIREST","SATIRES","TIRASSE"],"ABEIRST":["BAITERS","BARITES","REBAITS","TERBIAS"],"AEILRST":["REALIST","RETAILS","SALTIER","SALTIRE","SLATIER","TAILERS"],"AEIPRST":["PAIREST","PARTIES","PASTIER","PIASTER","PIASTRE","PIRATES","PRATIES","RAPIEST","TRAIPSE"],"AEIRSTV":["RAVIEST","TAIVERS","VASTIER","VERITAS"],"AEEIRST":["AERIEST","SERIATE"],"ACEIRST":["ATRESIC","CRISTAE","RACIEST","STEARIC"],"AEIRRST":["ARTSIER","SERRATI","TARRIES","TARSIER"],"AEIKRST":["ARKITES","KARITES"],"AEIIRST":["AIRIEST","IRISATE"],"AEFIRST":["FAIREST"],"AEHIRST":["HASTIER","SHERIAT"],"EHIORST":["HERIOTS","HOISTER","SHORTIE","TOSHIER"],"DEIORST":["EDITORS","ROISTED","ROSITED","SORTIED","STEROID","STORIED","TRIODES"],"EIORRST":["RIOTERS","ROISTER","RORIEST"],"EINORST":["NORITES","OESTRIN","ORIENTS","STONIER","TERSION","TRIONES"],"EIORSTW":["OWRIEST","TOWSIER"],"EIOPRST":["PERIOST","PORIEST","PROSTIE","REPOSIT","RIPOSTE","ROPIEST"],"EILORST":["ESTRIOL","LOITERS","TOILERS"],"CEIORST":["CORSITE","EROTICS","TERCIOS"],"EIMORST":["EROTISM","MOISTER","MORTISE","TRISOME"],"EIORSTT":["STOITER","TORTIES"],"EIOORST":["OORIEST","ROOTIES","SOOTIER","TOORIES"],"EIORSTV":["TORSIVE"],"EIORSST":["ROESTIS","ROSIEST","SIROSET","SORITES","SORTIES","STORIES","TOSSIER","TRIOSES"],"EIORSTU":["OURIEST","STOURIE","TOURIES","TOUSIER"],"BEIORST":["BROIEST","ORBIEST","SORBITE"],"EIIORST":["RIOTISE"],"EEIORST":["EROTISE"],"EFIORST":["FOISTER","FORTIES","TROFIES"],"EGIORST":["GOITERS","GOITRES","GORIEST"],"EIKORST":["ROKIEST"],"AEEEIRT":["EATERIE"],"ABEEIRT":["BEATIER","EBRIATE"],"AEEIRTT":["ARIETTE","ITERATE"],"AEEIRTV":["EVIRATE"],"AEEIMRT":["EMERITA","EMIRATE","MEATIER"],"AEEILRT":["ATELIER","REALTIE"],"AEEIRRT":["TEARIER"],"AEEIORT":["ETAERIO"],"AEEIPRT":["PEATIER"],"ADEIMNR":["ADERMIN","INARMED"],"ADEGINR":["AREDING","DEARING","DERAIGN","EARDING","GRADINE","GRAINED","READING"],"ADDEINR":["DANDIER","DRAINED"],"ADEINRR":["DRAINER","RANDIER"],"ADEINRS":["RANDIES","SANDIER","SARDINE"],"ACDEINR":["CAIRNED","CARNIED","DANCIER"],"ABDEINR":["BANDIER","BRAINED"],"ADEHINR":["HANDIER"],"ADEINPR":["PARDINE"],"ADEINNR":["NARDINE"],"AADEINR":["ARANEID"],"ADEIINR":["DENARII"],"ADEINRV":["INVADER","RAVINED"],"ADEFINR":["FRIANDE"],"ADEINRU":["UNAIRED","URANIDE"],"ADEINOR":["ANEROID"],"AEGILNR":["ALIGNER","ENGRAIL","LAERING","LEARING","NARGILE","REALIGN","REGINAL"],"AEILNOR":["AILERON","ALERION","ALIENOR"],"AEIILNR":["AIRLINE"],"AEILNRS":["ALINERS","NAILERS","RENAILS"],"AEILLNR":["RALLINE"],"AEHILNR":["HERNIAL","INHALER"],"AEILNRY":["INLAYER","NAILERY"],"AEILNRX":["RELAXIN"],"AEILNRV":["RAVELIN"],"AEILMNR":["MANLIER","MARLINE","MINERAL","RAILMEN"],"AEILNRR":["LARNIER"],"AEILNPR":["PEARLIN","PLAINER","PRALINE"],"AEIKLNR":["LANKIER"],"ACEILNR":["CARLINE"],"AEEILNR":["ALIENER"],"AEILNRW":["LAWNIER"],"EINORRS":["IRONERS","ROSINER"],"EIINORS":["IONISER","IRONIES","IRONISE","NOISIER"],"EINORSV":["ENVIROS","RENVOIS","VERSION"],"CEINORS":["COINERS","CRINOSE","CRONIES","ORCEINS","ORCINES","RECOINS","SERICON"],"EINORSW":["SNOWIER"],"EINORSU":["URINOSE"],"EINORSS":["ORNISES","SENIORS","SONERIS","SONSIER"],"EIMNORS":["MERINOS","MERSION","NORMIES"],"DEINORS":["DINEROS","DONSIER","INDORSE","ORDINES","ROSINED","SORDINE"],"EINOPRS":["ORPINES","PIONERS","PROINES"],"EILNORS":["LIENORS","NEROLIS","SONLIER"],"EHINORS":["HEROINS","INSHORE"],"EGINORS":["ERINGOS","IGNORES","REGIONS","SIGNORE"],"EINOORS":["EROSION"],"EINNORS":["RONNIES"],"EIJNORS":["JOINERS","REJOINS"],"AEINORS":["ERASION"],"EINORSX":["OREXINS"]};
+const LEVELS = {"easy":{"BKOO":["BOOK","BOKO","KOBO"],"AEGM":["GAME","EGMA","MAGE","MEGA"],"ALPY":["PLAY","PALY"],"DORW":["WORD","DROW"],"EILT":["TILE","LITE","TEIL"],"BDIR":["BIRD","DRIB"],"FHIS":["FISH"],"FGOR":["FROG"],"ILNO":["LION","LINO","LOIN","NOIL"],"ABER":["BEAR","ABER","BARE","BRAE"],"CDKU":["DUCK"],"AGOT":["GOAT","TOGA"],"ACEK":["CAKE"],"IKLM":["MILK"],"CEIR":["RICE","CIRE","ERIC","ICER"],"OPSU":["SOUP","OPUS","OUPS"],"EERT":["TREE","RETE","TEER"],"AEFL":["LEAF","ALEF","FEAL","FLEA"],"AINR":["RAIN","AIRN","RANI"],"NOSW":["SNOW","NOWS","OWNS","SOWN","WONS"],"DINW":["WIND"],"ARST":["STAR","ARTS","RAST","RATS","TARS","TSAR"],"MNOO":["MOON","MONO"],"HIPS":["SHIP","HIPS","PHIS","PISH"],"ABOT":["BOAT","BOTA"],"ADOR":["ROAD","ORAD"],"AKPR":["PARK"],"EHMO":["HOME"],"DOOR":["DOOR","ODOR","ORDO","ROOD"],"ALLW":["WALL"],"DEKS":["DESK","KEDS","SKED"],"ALMP":["LAMP","PALM"],"ABLL":["BALL"],"EIKT":["KITE","TIKE"],"DMRU":["DRUM"],"ADHN":["HAND"],"FOOT":["FOOT"],"ENOS":["NOSE","EONS","NOES","ONES","SONE"],"AHIR":["HAIR"],"EHOS":["SHOE","HOES","HOSE"],"ACOT":["COAT","ATOC","OCTA","TACO"],"GINR":["RING","GIRN","GRIN"],"DGLO":["GOLD"],"BELU":["BLUE","LUBE"],"IKNP":["PINK"],"AFST":["FAST","FATS","SAFT"],"LOSW":["SLOW","LOWS","OWLS","SOWL"],"DIKN":["KIND","DINK"],"DGOO":["GOOD"],"JMPU":["JUMP"],"IMSW":["SWIM"],"AKLW":["WALK","LAWK"],"ADER":["READ","ARED","DARE","DEAR","EARD","RADE"],"GINS":["SING","GINS","INGS","SIGN","SNIG"],"CKOO":["COOK"],"EHLP":["HELP"],"ELOV":["LOVE","LEVO","OVEL","VOLE"],"EIMT":["TIME","EMIT","ITEM","MITE"],"AERY":["YEAR","AERY","AYRE","EYRA","YARE"],"EEKW":["WEEK"],"CITY":["CITY"],"AFMR":["FARM"],"AEKL":["LAKE","KALE","LEAK"],"HILL":["HILL"],"CKOR":["ROCK","CORK"],"EFIR":["FIRE","FIER","REFI","REIF","RIFE"],"CDLO":["COLD","CLOD"],"AMRW":["WARM","MAWR"],"AELPP":["APPLE","APPEL","PEPLA"],"ABDER":["BREAD","ARDEB","BARDE","BARED","BEARD","DEBAR"],"AERTW":["WATER","TAWER","WRATE"],"EHOSU":["HOUSE"],"ACHIR":["CHAIR","ARCHI"],"ABELT":["TABLE","ABLET","BLATE","BLEAT"],"AEPPR":["PAPER","RAPPE"],"EHORS":["HORSE","HEROS","HOERS","HOSER","ROHES","SHERO","SHOER","SHORE"],"EGIRT":["TIGER"],"EEHPS":["SHEEP","PHESE"],"EMOSU":["MOUSE","MEOUS","MOUES"],"AEKNS":["SNAKE","KANES","SKEAN","SNEAK"],"AEHLW":["WHALE","WHEAL"],"AEGPR":["GRAPE","GAPER","PAGER","PARGE"],"ELMNO":["LEMON","MELON"],"AGMNO":["MANGO","AMONG","NGOMA"],"INNOO":["ONION"],"AGRSU":["SUGAR","ARGUS","GAURS","GUARS","RAGUS"],"ALNPT":["PLANT"],"AGRSS":["GRASS"],"EIRRV":["RIVER"],"ACENO":["OCEAN","CANOE"],"ABCEH":["BEACH"],"CDLOU":["CLOUD","COULD"],"MORST":["STORM","MORTS"],"GHILT":["LIGHT"],"GHINT":["NIGHT","THING"],"AEHRT":["EARTH","HATER","HEART","RATHE","THRAE"],"AINRT":["TRAIN","INTRA","RIANT"],"AELNP":["PLANE","PANEL","PENAL","PLENA"],"CKRTU":["TRUCK"],"CCKLO":["CLOCK"],"EHNOP":["PHONE","PHEON"],"CIMSU":["MUSIC"],"ACDEN":["DANCE","ACNED","CANED","DECAN"],"EILMS":["SMILE","LIMES","MILES","SLIME"],"AGHLU":["LAUGH"],"AHPPY":["HAPPY"],"EESTW":["SWEET","EWEST","WEEST","WEETS"],"EEGNR":["GREEN","GENRE","GERNE"],"EHITW":["WHITE","WITHE"],"ABCKL":["BLACK"],"BNORW":["BROWN"],"ALLMS":["SMALL","MALLS"],"AEGLR":["LARGE","ARGLE","GLARE","LAGER","REGAL"],"CIKQU":["QUICK"],"ACELN":["CLEAN","ANCLE","LANCE"],"ABERV":["BRAVE"],"EIRTW":["WRITE","TWIER","TWIRE"],"ELLPS":["SPELL","PELLS"],"ACEHT":["TEACH","CHEAT","TACHE","THECA"],"AELNR":["LEARN","NERAL","RENAL"],"HIKNT":["THINK"],"EELPS":["SLEEP","LEEPS","PEELS","PELES","SPEEL"],"ADEMR":["DREAM","ARMED","DERMA","MADRE"],"DLORW":["WORLD"],"ORSTY":["STORY","ROYST","RYOTS","STROY","TROYS","TYROS"],"EENQU":["QUEEN"],"EMNOY":["MONEY"],"EIPRZ":["PRIZE"],"CEORS":["SCORE","CEROS","CORES","CORSE"],"ABDOR":["BOARD","ABORD","BARDO","BROAD","DOBRA","DORBA"],"INOPT":["POINT","PINOT","PINTO","PITON","POTIN"],"ACHMT":["MATCH"],"EGHIT":["EIGHT"],"EENSV":["SEVEN","EEVNS","EVENS","NEVES"],"EEHRT":["THREE","ETHER","THERE"]},"hard":{"AEILNRT":["ENTRAIL","LATRINE","RATLINE","RELIANT","RETINAL","TRENAIL"],"AEINRRT":["RETRAIN","TERRAIN","TRAINER"],"AEINRST":["ANESTRI","ANTSIER","NASTIER","RATINES","RESIANT","RETAINS","RETINAS","RETSINA","STAINER","STARNIE","STEARIN"],"ABEINRT":["ATEBRIN"],"AEEINRT":["ARENITE","RETINAE","TRAINEE"],"AEIJNRT":["JANTIER","NARTJIE"],"AEINRTT":["INTREAT","ITERANT","NATTIER","NITRATE","TARTINE","TERTIAN"],"ACEINRT":["CANTIER","CERATIN","CERTAIN","CREATIN","CRINATE","NACRITE","TACRINE"],"AEHINRT":["HAIRNET","INEARTH","THERIAN"],"AEINNRT":["ENTRAIN","TRANNIE"],"AEINPRT":["INAPTER","PAINTER","PERTAIN","REPAINT"],"AEINRTU":["RUINATE","TAURINE","URANITE","URINATE"],"AEGINRT":["GRANITE","GRATINE","INGRATE","TANGIER","TEARING"],"AEINORT":["NOTAIRE","OTARINE"],"AEFINRT":["FAINTER","FENITAR"],"AEIKNRT":["KERATIN"],"ADEINRT":["ANTIRED","DETRAIN","TRAINED"],"AEIMNRT":["MERANTI","MINARET","RAIMENT"],"AEINRTW":["TAWNIER","TINWARE"],"AEIINRT":["INERTIA"],"AEIMNST":["ETAMINS","INMATES","MAINEST","MANTIES","TAMEINS","TAMINES"],"AEINPST":["PANTIES","PATINES","SAPIENT","SPINATE"],"AEIKNST":["INTAKES","KENTIAS","TANKIES"],"AEINNST":["INANEST","NANITES","STANINE","TANNIES"],"AEINSTV":["NAIVEST","NATIVES","VAINEST"],"AAEINST":["ENTASIA","TAENIAS"],"AEINSTU":["AUNTIES","SINUATE"],"AEGINST":["EASTING","EATINGS","GAINEST","GENISTA","INGATES","INGESTA","SEATING","TAGINES","TANGIES","TEASING","TSIGANE"],"ADEINST":["DESTAIN","DETAINS","INSTEAD","NIDATES","SAINTED","SATINED","STAINED"],"AEILNST":["EASTLIN","ELASTIN","ENTAILS","NAILSET","SALIENT","SALTINE","SLAINTE","STANIEL","TENAILS"],"AEINSTW":["AWNIEST","TAWNIES","WANIEST","WANTIES"],"AEFINST":["FAINEST","FANSITE","NAIFEST"],"AEINSST":["ENTASIS","NASTIES","SEITANS","SESTINA","TANSIES","TISANES"],"AEINSTX":["ANTISEX","SEXTAIN"],"AEINSTZ":["ZANIEST","ZEATINS"],"ACEINST":["ACETINS","CANIEST","CINEAST"],"AEIJNST":["JANTIES","TAJINES"],"ABEINST":["BANTIES","BASINET","BESAINT","BESTAIN"],"AEIINST":["ISATINE"],"AEHINST":["HENTAIS","SHEITAN","STHENIA"],"AEINSTT":["INSTATE","SATINET","TANTIES"],"AEEINST":["ETESIAN"],"AEINOST":["ATONIES"],"AEIRSTT":["ARTIEST","ARTISTE","ATTIRES","IRATEST","RATITES","STRIATE","TASTIER","TERTIAS"],"AAEIRST":["ARISTAE","ASTERIA","ATRESIA"],"AEGIRST":["AGISTER","AIGRETS","GAITERS","SEAGIRT","STAGIER","STRIGAE","TIRAGES","TRIAGES"],"AEIMRST":["IMARETS","MAESTRI","MAISTER","MASTIER","MISRATE","SEMITAR","SMARTIE"],"AEIRSTW":["WAISTER","WAITERS","WARIEST","WASTRIE"],"AEIORST":["OARIEST","OTARIES","ROASTIE"],"ADEIRST":["ARIDEST","ASTERID","ASTRIDE","DIASTER","DISRATE","STAIDER","STAIRED","TARDIES","TIRADES","TRADIES"],"AEIRSST":["ARSIEST","ARTSIES","SAIREST","SATIRES","TIRASSE"],"ABEIRST":["BAITERS","BARITES","REBAITS","TERBIAS"],"AEILRST":["REALIST","RETAILS","SALTIER","SALTIRE","SLATIER","TAILERS"],"AEIPRST":["PAIREST","PARTIES","PASTIER","PIASTER","PIASTRE","PIRATES","PRATIES","RAPIEST","TRAIPSE"],"AEIRSTV":["RAVIEST","TAIVERS","VASTIER","VERITAS"],"AEEIRST":["AERIEST","SERIATE"],"ACEIRST":["ATRESIC","CRISTAE","RACIEST","STEARIC"],"AEIRRST":["ARTSIER","SERRATI","TARRIES","TARSIER"],"AEIKRST":["ARKITES","KARITES"],"AEIIRST":["AIRIEST","IRISATE"],"AEFIRST":["FAIREST"],"AEHIRST":["HASTIER","SHERIAT"],"EHIORST":["HERIOTS","HOISTER","SHORTIE","TOSHIER"],"DEIORST":["EDITORS","ROISTED","ROSITED","SORTIED","STEROID","STORIED","TRIODES"],"EIORRST":["RIOTERS","ROISTER","RORIEST"],"EINORST":["NORITES","OESTRIN","ORIENTS","STONIER","TERSION","TRIONES"],"EIORSTW":["OWRIEST","TOWSIER"],"EIOPRST":["PERIOST","PORIEST","PROSTIE","REPOSIT","RIPOSTE","ROPIEST"],"EILORST":["ESTRIOL","LOITERS","TOILERS"],"CEIORST":["CORSITE","EROTICS","TERCIOS"],"EIMORST":["EROTISM","MOISTER","MORTISE","TRISOME"],"EIORSTT":["STOITER","TORTIES"],"EIOORST":["OORIEST","ROOTIES","SOOTIER","TOORIES"],"EIORSTV":["TORSIVE"],"EIORSST":["ROESTIS","ROSIEST","SIROSET","SORITES","SORTIES","STORIES","TOSSIER","TRIOSES"],"EIORSTU":["OURIEST","STOURIE","TOURIES","TOUSIER"],"BEIORST":["BROIEST","ORBIEST","SORBITE"],"EIIORST":["RIOTISE"],"EEIORST":["EROTISE"],"EFIORST":["FOISTER","FORTIES","TROFIES"],"EGIORST":["GOITERS","GOITRES","GORIEST"],"EIKORST":["ROKIEST"],"AEEEIRT":["EATERIE"],"ABEEIRT":["BEATIER","EBRIATE"],"AEEIRTT":["ARIETTE","ITERATE"],"AEEIRTV":["EVIRATE"],"AEEIMRT":["EMERITA","EMIRATE","MEATIER"],"AEEILRT":["ATELIER","REALTIE"],"AEEIRRT":["TEARIER"],"AEEIORT":["ETAERIO"],"AEEIPRT":["PEATIER"],"ADEIMNR":["ADERMIN","INARMED"],"ADEGINR":["AREDING","DEARING","DERAIGN","EARDING","GRADINE","GRAINED","READING"],"ADDEINR":["DANDIER","DRAINED"],"ADEINRR":["DRAINER","RANDIER"],"ADEINRS":["RANDIES","SANDIER","SARDINE"],"ACDEINR":["CAIRNED","CARNIED","DANCIER"],"ABDEINR":["BANDIER","BRAINED"],"ADEHINR":["HANDIER"],"ADEINPR":["PARDINE"],"ADEINNR":["NARDINE"],"AADEINR":["ARANEID"],"ADEIINR":["DENARII"],"ADEINRV":["INVADER","RAVINED"],"ADEFINR":["FRIANDE"],"ADEINRU":["UNAIRED","URANIDE"],"ADEINOR":["ANEROID"],"AEGILNR":["ALIGNER","ENGRAIL","LAERING","LEARING","NARGILE","REALIGN","REGINAL"],"AEILNOR":["AILERON","ALERION","ALIENOR"],"AEIILNR":["AIRLINE"],"AEILNRS":["ALINERS","NAILERS","RENAILS"],"AEILLNR":["RALLINE"],"AEHILNR":["HERNIAL","INHALER"],"AEILNRY":["INLAYER","NAILERY"],"AEILNRX":["RELAXIN"],"AEILNRV":["RAVELIN"],"AEILMNR":["MANLIER","MARLINE","MINERAL","RAILMEN"],"AEILNRR":["LARNIER"],"AEILNPR":["PEARLIN","PLAINER","PRALINE"],"AEIKLNR":["LANKIER"],"ACEILNR":["CARLINE"],"AEEILNR":["ALIENER"],"AEILNRW":["LAWNIER"],"EINORRS":["IRONERS","ROSINER"],"EIINORS":["IONISER","IRONIES","IRONISE","NOISIER"],"EINORSV":["ENVIROS","RENVOIS","VERSION"],"CEINORS":["COINERS","CRINOSE","CRONIES","ORCEINS","ORCINES","RECOINS","SERICON"],"EINORSW":["SNOWIER"],"EINORSU":["URINOSE"],"EINORSS":["ORNISES","SENIORS","SONERIS","SONSIER"],"EIMNORS":["MERINOS","MERSION","NORMIES"],"DEINORS":["DINEROS","DONSIER","INDORSE","ORDINES","ROSINED","SORDINE"],"EINOPRS":["ORPINES","PIONERS","PROINES"],"EILNORS":["LIENORS","NEROLIS","SONLIER"],"EHINORS":["HEROINS","INSHORE"],"EGINORS":["ERINGOS","IGNORES","REGIONS","SIGNORE"],"EINOORS":["EROSION"],"EINNORS":["RONNIES"],"EIJNORS":["JOINERS","REJOINS"],"AEINORS":["ERASION"],"EINORSX":["OREXINS"]}};
+let level = "easy";
+try { const l = localStorage.getItem("anagram-level"); if (LEVELS[l]) level = l; } catch(e){}
+let RACKS = LEVELS[level];
 const VAL = {A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,I:1,J:8,K:5,L:1,M:3,N:1,O:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10};
 const $ = id => document.getElementById(id);
-const keys = Object.keys(RACKS);
-let stats = {solved:0, streak:0, best:0};
-try { const s = JSON.parse(localStorage.getItem("anagram-stats")); if (s && typeof s.solved === "number") stats = s; } catch(e){}
-function save(){ try { localStorage.setItem("anagram-stats", JSON.stringify(stats)); } catch(e){} }
+let keys = Object.keys(RACKS);
+let allStats = {easy:{solved:0, streak:0, best:0}, hard:{solved:0, streak:0, best:0}};
+try {
+  const s = JSON.parse(localStorage.getItem("anagram-stats-v2"));
+  if (s && s.easy && s.hard) allStats = s;
+  else { const old = JSON.parse(localStorage.getItem("anagram-stats")); if (old && typeof old.solved === "number") allStats.hard = old; }
+} catch(e){}
+let stats = allStats[level];
+function save(){ try { localStorage.setItem("anagram-stats-v2", JSON.stringify(allStats)); } catch(e){} }
+function setLevel(l, first){
+  level = l; RACKS = LEVELS[l]; keys = Object.keys(RACKS); stats = allStats[l]; queue = [];
+  try { localStorage.setItem("anagram-level", l); } catch(e){}
+  document.querySelectorAll(".level").forEach(b => b.setAttribute("aria-pressed", b.dataset.level === l ? "true" : "false"));
+  showStats(); if (!first) next();
+}
 function showStats(){ $("s-solved").textContent = stats.solved; $("s-streak").textContent = stats.streak; $("s-best").textContent = stats.best; }
 
 let queue = [], cur = null, order = [], picked = [], done = false, helped = false, hintN = 0;
@@ -154,7 +179,9 @@ function render(){
     t.addEventListener("click", () => pick(i));
     rack.appendChild(t);
   });
-  for (let k = 0; k < 7; k++){
+  const cols = "repeat(" + cur.length + ",minmax(0,1fr))"; const mw = Math.round(460 * cur.length / 7) + "px";
+  rack.style.gridTemplateColumns = cols; slots.style.gridTemplateColumns = cols; rack.style.maxWidth = mw; slots.style.maxWidth = mw;
+  for (let k = 0; k < cur.length; k++){
     const s = document.createElement("div"); s.className = "slot" + (k < hintN ? " hint" : "");
     if (k < picked.length){
       const t = tileEl(order[picked[k]], "Remove");
@@ -166,9 +193,9 @@ function render(){
   }
 }
 function pick(i){
-  if (done || picked.includes(i) || picked.length >= 7) return;
+  if (done || picked.includes(i) || picked.length >= cur.length) return;
   picked.push(i); render();
-  if (picked.length === 7) check();
+  if (picked.length === cur.length) check();
 }
 function unpick(k){
   if (done || k < hintN) return;
@@ -205,7 +232,7 @@ $("b-hint").addEventListener("click", () => {
   if (done) return;
   helped = true; if (stats.streak){ stats.streak = 0; save(); showStats(); }
   const target = RACKS[cur][0];
-  hintN = Math.min(hintN + 1, 6);
+  hintN = Math.min(hintN + 1, cur.length - 1);
   const used = []; const np = [];
   for (let k = 0; k < hintN; k++){
     const i = order.findIndex((l, idx) => l === target[k] && !used.includes(idx));
@@ -213,7 +240,7 @@ $("b-hint").addEventListener("click", () => {
   }
   picked = np; render();
   setMsg(hintN === 1 ? "The word starts with " + target[0] + "." : "The word starts with " + target.slice(0, hintN) + ".", "");
-  if (hintN >= 6) $("b-hint").disabled = true;
+  if (hintN >= cur.length - 1) $("b-hint").disabled = true;
 });
 $("b-show").addEventListener("click", () => {
   if (done) return;
@@ -236,7 +263,8 @@ document.addEventListener("keydown", e => {
     if (picked.length > hintN){ e.preventDefault(); unpick(picked.length - 1); }
   }
 });
-showStats(); next();
+document.querySelectorAll(".level").forEach(b => b.addEventListener("click", () => { if (b.dataset.level !== level) setLevel(b.dataset.level); }));
+setLevel(level, true); next();
 </script>
 </body>
 </html>
