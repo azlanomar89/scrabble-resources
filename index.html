@@ -87,6 +87,16 @@ dialog::backdrop{background:rgba(8,14,24,.7)}
 .dlg-head strong{font-family:var(--display)}
 .dlg-body{padding:16px;overflow:auto;max-height:calc(92vh - 64px);background:var(--paper)}
 .dlg-body img{max-width:100%;display:block;margin:0 auto;background:#fff}
+.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg button{appearance:none;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px}
+.seg button:hover{border-color:var(--accent)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg .count{color:var(--muted);font-size:.9rem;margin-left:4px}
+.who{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 9px;border:1.5px solid currentColor}
+.chip.players{color:var(--accent)}
+.chip.directors{color:var(--muted)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -99,6 +109,12 @@ dialog::backdrop{background:rgba(8,14,24,.7)}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
       <input id="q" type="search" placeholder="Search tools, practice, printables and videos" autocomplete="off">
     </label>
+    <div class="seg" role="group" aria-label="Show resources for">
+      <button type="button" data-who="all" aria-pressed="true">Everything</button>
+      <button type="button" data-who="players" aria-pressed="false">For players</button>
+      <button type="button" data-who="directors" aria-pressed="false">For directors</button>
+      <span class="count" id="seg-count" role="status"></span>
+    </div>
   </header>
 
   <section id="tools">
@@ -352,16 +368,40 @@ VIDEOS.forEach(v => {
   ]));
 });
 
+/* ---------- Who each resource is for. Anything not listed is for both. ---------- */
+const WHO = {
+  "PairMaster":"directors",
+  "BoardLab":"players",
+  "Anagram trainer":"players",
+  "Two-letter words":"players",
+  "Three-letter words":"players",
+  "Q without U words":"players",
+  "Bingo stems":"players",
+  "Scoring practice":"players",
+  "Result slips":"directors"
+};
+const WHO_LABEL = { players:"Players", directors:"Directors" };
+document.querySelectorAll("article.card").forEach(card => {
+  const h = card.querySelector("h3");
+  const who = WHO[h.textContent] || "players directors";
+  card.setAttribute("data-who", who);
+  const row = el("div", { class:"who" }, who.split(" ").map(w => el("span", { class:"chip " + w, text:WHO_LABEL[w] })));
+  row.setAttribute("aria-label", "For " + who.split(" ").join(" and "));
+  const anchor = h.closest(".top") || h;
+  anchor.after(row);
+});
 const q = document.getElementById("q");
 const empty = document.getElementById("empty");
-q.addEventListener("input", () => {
+const segs = document.querySelectorAll(".seg button");
+let audience = "all";
+function applyFilter(){
   const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   let total = 0;
   document.querySelectorAll("section").forEach(sec => {
     let shown = 0;
     sec.querySelectorAll("[data-search]").forEach(item => {
       const hay = item.getAttribute("data-search");
-      const ok = words.every(w => hay.includes(w));
+      const ok = words.every(w => hay.includes(w)) && (audience === "all" || item.getAttribute("data-who").split(" ").includes(audience));
       item.hidden = !ok;
       if (ok) shown++;
     });
@@ -369,7 +409,19 @@ q.addEventListener("input", () => {
     total += shown;
   });
   empty.style.display = total ? "none" : "block";
-});
+  document.getElementById("seg-count").textContent = audience === "all" ? total + " resources" : total + " resources for " + audience;
+}
+function setAudience(a, fromHash){
+  audience = (a === "players" || a === "directors") ? a : "all";
+  segs.forEach(b => b.setAttribute("aria-pressed", b.dataset.who === audience ? "true" : "false"));
+  if (!fromHash) history.replaceState(null, "", audience === "all" ? location.pathname + location.search : "#" + audience);
+  applyFilter();
+}
+segs.forEach(b => b.addEventListener("click", () => setAudience(b.dataset.who)));
+q.addEventListener("input", applyFilter);
+function fromHash(){ const h = location.hash.replace("#", ""); if (h === "players" || h === "directors" || h === "") setAudience(h, true); }
+window.addEventListener("hashchange", fromHash);
+setAudience(location.hash.replace("#", ""), true);
 </script>
 </body>
 </html>
