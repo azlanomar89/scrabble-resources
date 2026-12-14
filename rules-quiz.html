@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules trainer · Scrabble resources</title>
+<meta name="description" content="Table situations from Scrabble tournaments: pick the correct ruling under the WESPA Game Rules v5.1. A mixed trainer and a short quiz for each rules video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f1;--surface:#ffffff;--ink:#14233b;--muted:#586377;--line:#d9dfd6;
+  --accent:#1c7a45;--accent-ink:#ffffff;--tile:#f2dfae;--tile-ink:#2a2110;--paper:#e9ece6;
+  --bad:#a3271f;--good:#1c7a45;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1826;--surface:#182436;--ink:#eef1ea;--muted:#a3adbd;--line:#2b3a51;
+    --accent:#4cc27e;--accent-ink:#0b1a12;--tile:#e9d394;--tile-ink:#2a2110;--paper:#223149;
+    --bad:#ff9a8f;--good:#4cc27e;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:22px}
+a.back{color:var(--accent);font-weight:700;text-decoration:none;align-self:flex-start}
+a.back:hover{text-decoration:underline}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0}
+.lede{margin:0;color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.btn{appearance:none;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:.98rem;padding:10px 16px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent)}
+[hidden]{display:none!important}
+
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.row{appearance:none;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);min-width:0}
+.row:hover{border-color:var(--accent)}
+.row .num{flex:none;width:30px;height:30px;border-radius:6px;background:var(--tile);color:var(--tile-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.row .name{flex:1;min-width:0;font-weight:600}
+.row .best{flex:none;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.q{font-size:1.2rem;font-weight:600;line-height:1.4;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{appearance:none;font:inherit;text-align:left;cursor:pointer;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .mark{flex:none;width:1.4em;font-weight:800}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--good);border-width:2.5px}
+.opt.right .mark{color:var(--good)}
+.opt.wrong{border-color:var(--bad);border-width:2.5px}
+.opt.wrong .mark{color:var(--bad)}
+.opt.dim{opacity:.6}
+.fb{border-left:4px solid var(--accent);padding:4px 0 4px 14px}
+.fb.bad{border-color:var(--bad)}
+.fb strong{display:block;font-family:var(--display);font-size:1.1rem}
+.fb p{margin:4px 0 0}
+.rule{font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.score{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1}
+ul.missed{margin:0;padding-left:1.2em}
+ul.missed li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Scrabble resources</a>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1 id="title">Rules trainer</h1>
+    <p class="lede" id="lede">Table situations from real tournament play. Pick the correct ruling, then see the rule it comes from. Every answer follows the WESPA Game Rules, version 5.1.</p>
+  </header>
+
+  <div id="menu" style="display:flex;flex-direction:column;gap:22px">
+    <div class="card">
+      <h2>Scenario trainer</h2>
+      <p class="lede">Ten situations drawn at random from every topic, in a different order each time.</p>
+      <div class="actions"><button class="btn" id="start-mixed" type="button">Start 10 questions</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <h2>Quiz for each rules video</h2>
+      <p class="lede">Four questions each. Watch the video first, then check yourself.</p>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <div class="card" id="play" hidden>
+    <div class="progress"><span id="p-topic"></span><span id="p-count"></span></div>
+    <p class="q" id="q" tabindex="-1"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb" role="status" aria-live="polite"></div>
+    <div class="actions"><button class="btn" id="b-next" type="button" hidden>Next question</button><button class="btn ghost" id="b-quit" type="button">Back to all quizzes</button></div>
+  </div>
+
+  <div class="card" id="end" hidden>
+    <div class="progress"><span id="e-topic"></span></div>
+    <div class="score" id="e-score" tabindex="-1"></div>
+    <p class="lede" id="e-line"></p>
+    <div id="e-missed"></div>
+    <div class="actions"><button class="btn" id="b-again" type="button">Try again</button><button class="btn ghost" id="b-menu" type="button">Back to all quizzes</button><a class="btn ghost" id="b-video" href="./#videos">Watch the videos</a></div>
+  </div>
+
+  <footer>
+    52 questions, each checked against the <a href="https://wespa.org/docs/WESPA%20Rules-V5.1.pdf" target="_blank" rel="noopener">WESPA Game Rules v5.1</a>. At a tournament, the rulebook and the director's ruling come first. Your best scores are kept on this device only.
+  </footer>
+</div>
+<script>
+const BANK = [{"video":"starting-a-game","title":"Starting a game and late arrivals","items":[{"q":"To decide who starts, you draw an A and your opponent draws a blank. Who starts?","options":["Your opponent. A blank comes before A.","You. A is the first letter of the alphabet.","Nobody yet. A blank does not count, so your opponent draws again."],"answer":0,"why":"The tile closest to the beginning of the alphabet starts, and a blank comes before A.","rule":"2.1(a)"},{"q":"You and your opponent both draw an E to decide who starts. What happens next?","options":["Put both tiles back in the bag, then each draw again.","Each draw again. No tiles go back in the bag until the starter is decided.","The player who drew first starts."],"answer":1,"why":"On a tie each player draws again, and no tiles are returned to the bag until the starter is decided.","rule":"2.1(a)"},{"q":"You arrive late. The director started your timer, and it shows 12 minutes left when you sit down. What are your options?","options":["You must forfeit, because you have less than 15 minutes.","You get your full game time back.","You may play with the 12 minutes, or choose to forfeit."],"answer":2,"why":"A late player whose assigned time is less than 15 minutes may choose to forfeit, but does not have to.","rule":"2.3.4"},{"q":"A late player's assigned game time runs out before they arrive. What is the result?","options":["They forfeit. The opponent wins by 100 points, or more if the director suspects strategic lateness.","The game is played later in the day.","They lose by 50 points."],"answer":0,"why":"A player who fails to arrive before their assigned time expires forfeits. The game counts as a win for the opponent by 100 points, and the director may increase the margin.","rule":"2.3.5, 2.3.6"}]},{"video":"exchanging-and-passing","title":"Exchanging tiles and passing","items":[{"q":"There are 6 tiles in the bag and you want to exchange. Can you?","options":["Yes, up to 6 tiles.","No. The bag must hold at least 7 tiles.","Yes, but only one tile."],"answer":1,"why":"The first step of an exchange is to check that the bag contains at least seven tiles.","rule":"3.2.1(a)"},{"q":"You announce \"exchange three\", put two tiles face down and press the timer. How many tiles are exchanged?","options":["Three. You may add the third tile now.","None. The exchange is cancelled.","Two. The tiles face down when you press the timer are the ones exchanged."],"answer":2,"why":"After the timer is pressed no more tiles may be put down, whatever number was announced. The number face down at that moment is exchanged.","rule":"3.2.1(d), 3.13.2(e)"},{"q":"You say \"exchange\" and press the timer, but you have not put any tiles on the table. What has happened?","options":["You have passed your turn.","You may now choose your tiles on your opponent's time.","You take the move back and start again."],"answer":0,"why":"If no tiles were placed on the table before the timer was pressed, the turn is a pass.","rule":"3.2.1(d)"},{"q":"During an exchange you put your unwanted tiles into the bag before drawing the new ones. What is the penalty?","options":["You lose your next turn.","There is no penalty and no correction, but you may draw the same tiles again.","Your opponent chooses your new tiles."],"answer":1,"why":"Returning the unwanted tiles first only risks re-drawing them. There is neither a correction nor a penalty.","rule":"3.2.1, 3.13.2(c)"}]},{"video":"declaring-a-blank","title":"Declaring a blank","items":[{"q":"You play a blank, say \"that's an S\" and press the timer without writing anything. Is the blank properly declared?","options":["Yes. Saying the letter is enough.","Yes, as long as you write it on your own score sheet later.","No. Your opponent may restart your timer and demand a proper declaration."],"answer":2,"why":"A blank is declared by circling a printed letter or writing a capital letter on a neutral sheet. Spoken declarations and your own papers do not count.","rule":"3.8(a), 3.8(b)"},{"q":"When must you declare a blank?","options":["Before you press the timer.","Before you draw your new tiles.","Any time before your opponent's next play."],"answer":0,"why":"A player who plays a blank must declare it before pressing the timer.","rule":"3.8(b)"},{"q":"Your opponent forgot to declare a blank, so you restart their timer and ask them to declare it. Have you passed your turn?","options":["Yes. Pressing the timer always ends your turn.","No. Pressing the timer for this reason is not a pass.","Only if they take more than 15 seconds."],"answer":1,"why":"Pressing the timer so that the opponent declares a blank on their own time does not count as a passed turn.","rule":"3.8(b), 3.3"},{"q":"You play a blank, but there is no blank designation slip or spare paper at the table. What may you do?","options":["Just say the letter aloud.","Write it on your own score sheet.","Stop the timer until a slip or paper is found."],"answer":2,"why":"If no suitable paper is available, the timer may be stopped until one is procured.","rule":"3.8(a)"}]},{"video":"overdraw","title":"Overdrawing","items":[{"q":"You have 4 tiles on your rack and should draw 3, but you draw 4. None of the new tiles has touched your rack. What happens?","options":["Your opponent turns all 4 new tiles face up and returns 1 to the bag.","Your opponent turns 3 of the new tiles face up and chooses 1 of those for the bag.","Your opponent takes 1 new tile without looking and returns it to the bag."],"answer":1,"why":"One tile is overdrawn, so X is 1. With 5 or fewer tiles on the rack, the opponent turns up X + 2 = 3 of the new tiles and chooses X = 1 to return.","rule":"3.9.5(a)"},{"q":"You overdraw by one tile, and one of the new tiles has already touched your rack. What happens?","options":["All your tiles, old and new, go face down and are mixed. Your opponent turns up 3 and returns 1 to the bag.","Only the new tiles go face down. Your opponent turns up 3 and returns 1.","You choose which tile to put back."],"answer":0,"why":"Once a new tile has touched the rack, the new tiles and all the other tiles are mixed face down. The opponent turns up X + 2 and returns X.","rule":"3.9.5(b)"},{"q":"How long does your opponent have to choose which overdrawn tile goes back?","options":["As long as they like, with the timer stopped.","One minute, then you choose instead.","15 seconds. After that their own timer is started."],"answer":2,"why":"The opponent has 15 seconds to correct the overdraw. If no correction has been made, the opponent's timer is started.","rule":"3.9.5"},{"q":"You realise you have 8 tiles on your rack. Your opponent has not noticed. What must you do?","options":["Tell your opponent. Hiding an overdraw can be treated as unethical.","Quietly play an extra tile next turn.","Nothing, unless your opponent asks."],"answer":0,"why":"A player who becomes aware of an overdraw must disclose it. Non-disclosure can be regarded as unethical behaviour.","rule":"3.9.7"}]},{"video":"underdrawing-and-drawing-out-of-order","title":"Underdrawing and drawing out of order","items":[{"q":"You notice you have only 6 tiles on your rack although there were tiles in the bag when you drew. What must you do?","options":["Say nothing and draw an extra tile next turn.","Tell your opponent that you have underdrawn.","Nothing. Playing with fewer tiles is your own loss."],"answer":1,"why":"A player who becomes aware of an underdraw must disclose it.","rule":"3.9.8"},{"q":"You underdrew by one tile, and your opponent then emptied the bag on their next draw. It is noticed before you complete your next turn. What happens?","options":["Your opponent chooses a tile from their own rack and gives it to you.","You choose a tile from your opponent's rack.","Nothing. It is too late."],"answer":0,"why":"In a late-game underdraw found before the player completes the next turn, the opponent chooses and gives the right number of tiles from their rack.","rule":"3.9.9(b)"},{"q":"The same late-game underdraw is noticed only after you have completed your next turn. What happens?","options":["Your opponent gives you a tile of their choice.","You lose 10 points.","There is no correction and no penalty."],"answer":2,"why":"If the underdraw is discovered only after the player completes the next turn, there is neither a correction nor a penalty.","rule":"3.9.9(c)"},{"q":"Your opponent starts drawing before you have drawn your own tiles. The bag has plenty of tiles, and you notice before any of their tiles touches their rack. What do you do?","options":["Let them finish. It makes no difference.","Stop the draw and stop the timer. The tiles are shown to both players and returned to the bag, then you draw in the right order.","Treat all their tiles as an overdraw."],"answer":1,"why":"A player who notices an out-of-order draw before a tile touches the rack must halt it and stop the timer. The tiles are shown to both players and returned to the bag.","rule":"3.9.10(b)(ii)"}]},{"video":"holds-and-challenges","title":"Holds and challenges","items":[{"q":"There are still tiles in the bag. Your opponent plays a word and presses the timer. Until when may you call \"hold\" or challenge?","options":["Until they have written down their score.","Until a replacement tile they have drawn is added to their rack.","Until you make your own next play."],"answer":1,"why":"The opponent accepts the turn if they neither hold nor challenge before any replacement tile drawn by the player is added to the player's rack.","rule":"3.10.1(b)"},{"q":"You call \"hold\" on your opponent's play. When may they take a courtesy draw?","options":["30 seconds after they pressed the timer, keeping the new tiles apart from their rack.","Straight away, as long as they do not look at the tiles.","Not until you release the hold."],"answer":0,"why":"A player whose opponent has called hold may, thirty seconds after pressing the timer, draw and look at replacement tiles, kept separately from the rack.","rule":"3.10.6(a)"},{"q":"You say \"I challenge\" and neutralise the timer. Then you change your mind. Can you withdraw the challenge?","options":["Yes, if no word has been typed yet.","Yes, but you lose 5 points.","No. You are compelled to challenge."],"answer":2,"why":"A player who clearly says they challenge and neutralises the timer is compelled to challenge. They may still change which word or words they challenge.","rule":"3.10.8"},{"q":"Your opponent's play is successfully challenged. What happens to their turn?","options":["They lose that turn.","They replay with different tiles.","They keep half the score."],"answer":0,"why":"A player whose turn is successfully challenged loses that turn.","rule":"3.10.13(a)"}]},{"video":"flash-drawing","title":"Flash-drawing","items":[{"q":"You have placed your tiles, announced the score and pressed the timer. What comes next?","options":["Draw your new tiles.","Write the score and the running total on your score sheet.","Track tiles."],"answer":1,"why":"The order is: place tiles, announce the score, press the timer, record the score and cumulative score, draw, then track tiles.","rule":"3.1.1"},{"q":"Your opponent plays, presses the timer and draws new tiles straight away without writing the score. The tiles are already on their rack. Can you still challenge?","options":["No. Once tiles are on the rack you have accepted.","Only if the director allows it.","Yes. After a flash-draw you have not accepted the turn."],"answer":2,"why":"A player who draws before recording the scores has flash-drawn. The opponent is not considered to have accepted the turn and may challenge even after a tile is drawn.","rule":"3.10.2(a)"},{"q":"A play is successfully challenged after a flash-draw. None of the flash-drawn tiles has touched the player's rack. What happens to those tiles?","options":["They are shown to the opponent and returned to the bag.","The player keeps them for the next turn.","They are returned to the bag unseen."],"answer":0,"why":"If no flash-drawn tile has touched the rack, all flash-drawn tiles are revealed to the opponent and returned to the bag.","rule":"3.10.2(c)(i)"},{"q":"A play is successfully challenged after a flash-draw of 3 tiles, and one of them has touched the player's rack. What happens?","options":["Only the tile that touched the rack is treated as overdrawn.","The player is overdrawn by 3 tiles and the overdraw procedure is used.","The three tiles are shown and returned to the bag."],"answer":1,"why":"If a flash-drawn tile has touched the rack, the player is overdrawn by the number of tiles drawn in the flash-draw.","rule":"3.10.2(c)(ii)"}]},{"video":"illegal-word-placement","title":"Illegal word placement and misplaced tiles","items":[{"q":"Your opponent's opening play does not cover the centre square, and you want it taken off. What do you do?","options":["Slide their tiles onto the centre square yourself.","Neutralise the timer and call the director.","Type the word into the adjudication program."],"answer":1,"why":"A player wishing to challenge an illegal word placement must neutralise the timer and call the Tournament Director to adjudicate.","rule":"3.13.1(a), 3.13.1(b)"},{"q":"You challenge a word placement and the director rules that it is legal. What is your penalty?","options":["None.","5 points.","You lose your next turn."],"answer":0,"why":"There is no penalty for an unsuccessful challenge of word placement.","rule":"3.13.1(c)"},{"q":"An opening play missed the centre square and nobody challenged it. What happens to the centre square?","options":["It is no longer a premium square.","The first word must be moved onto it.","It keeps its double-word value for a later turn."],"answer":2,"why":"If a player chooses not to challenge, the centre square retains its double-word-score value for subsequent turns.","rule":"3.13.1(d)"},{"q":"Your opponent placed a tile upside down and has ended their turn without fixing it. What may you do?","options":["Stop the timer and correct it, after which the timer is restarted.","Nothing. Only the player who placed it may touch it.","Have the whole play taken off the board."],"answer":0,"why":"If the player at fault has not corrected the error and their turn has ended, the opponent may stop the timer and correct it.","rule":"3.12(b)"}]},{"video":"stray-and-spilled-tiles","title":"Tiles out of the bag and spilled tiles","items":[{"q":"During a game a tile is found on the floor. What happens first?","options":["Whoever finds it adds it to their rack.","Both players see it and check it did not come off the board. Then it goes back in the bag.","It is left out for the rest of the game."],"answer":1,"why":"Both players see the tile and check that it was not displaced from the board. The tile is then returned to the bag.","rule":"4.3"},{"q":"A stray tile has been returned to the bag. You have 7 tiles and your opponent has 6. Who draws?","options":["Your opponent draws from the bag.","Nobody. Play goes on.","You both draw one tile."],"answer":0,"why":"If only one player has seven tiles, that player's opponent draws from the bag.","rule":"4.3"},{"q":"Tiles spill out of the bag during the game. What do you do?","options":["Pick them up quickly and put them back.","The player who spilled them chooses which to keep.","Neutralise the timer, cover the racks and call the director."],"answer":2,"why":"When tiles are spilled from the bag, the timer is neutralised, any tiles on racks are covered and the director is called.","rule":"4.4"},{"q":"Some spilled tiles have landed face up. May you look at them and touch them before the director arrives?","options":["You may look at them, but you may not touch them.","You may not look at them.","You may turn them face down."],"answer":0,"why":"Players may look at spilled tiles that landed face up, but may not touch spilled tiles before the director rules.","rule":"4.4"}]},{"video":"ending-the-game","title":"Ending the game","items":[{"q":"The bag is empty and you play your last tiles. What do you do with the timer?","options":["Start your opponent's timer as usual.","Neutralise the timer.","Leave it running on your side."],"answer":1,"why":"A player attempting to play out must neutralise the timer, not start the opponent's timer.","rule":"5.1.2"},{"q":"You have played out. Your opponent says nothing and does not show their tiles. What may you do after about five seconds?","options":["Restart your opponent's timer while they decide.","Turn their tiles over yourself.","Call the director to end the game."],"answer":0,"why":"If the opponent fails to accept the turn within approximately five seconds, the player is entitled to restart the opponent's timer.","rule":"5.1.3(a)"},{"q":"You play out. Your opponent is left with Q (10 points) and A (1 point). Under the procedure WESPA recommends, what happens to the scores?","options":["You add 11 and your opponent loses 11.","Nothing changes.","You add 22. Your opponent's score does not change."],"answer":2,"why":"WESPA recommends that the player who played out adds twice the value of the opponent's unplayed tiles, and the opponent's score is unchanged.","rule":"5.1.4(a)(i)"},{"q":"Six turns in a row score zero. What happens?","options":["The game ends, and each player loses the value of the tiles on their own rack.","The game goes on until someone plays out.","The player who is ahead gets a 50-point bonus."],"answer":0,"why":"The game ends after six consecutive zero-scoring turns. Each player's final score is reduced by the total value of the tiles on their rack.","rule":"5.2"}]},{"video":"time-penalties","title":"Time penalties and overtime","items":[{"q":"You finish the game 1 minute and 5 seconds over your time. What is the penalty?","options":["10 points.","20 points.","15 points."],"answer":1,"why":"The penalty is 10 points per minute or part of a minute. One minute and five seconds counts as two minutes.","rule":"5.3.2"},{"q":"You finish the game 10 seconds over your time. What is the penalty?","options":["10 points.","Nothing. Less than a full minute is free.","5 points."],"answer":0,"why":"Part of a minute counts as a full minute, so the penalty is 10 points.","rule":"5.3.2"},{"q":"A player goes 10 minutes over their assigned game time. What happens?","options":["They lose 100 points and play on.","The director gives them extra time.","They lose the game by forfeit at once."],"answer":2,"why":"A player who goes over the assigned game time by 10 minutes immediately loses the game.","rule":"5.3.3"},{"q":"A player forfeits on overtime with 400 points on the board. The opponent has 380. What scores go on the result slip?","options":["380 to the opponent, 280 to the forfeiter.","380 to the opponent, 300 to the forfeiter.","380 to the opponent, 400 to the forfeiter."],"answer":0,"why":"Deduct 100 from the forfeiter: 300. The opponent has then not won by 100 or more (380 to 300), so the forfeiter's score becomes the opponent's score minus 100, which is 280. The opponent's score never changes.","rule":"5.3.3"}]},{"video":"result-slips-and-recounts","title":"Result slips, recounts and the tile check","items":[{"q":"Both players have signed the result slip. Before handing it in, they notice an error on it. Can it be corrected?","options":["No. A signed slip can never be changed.","Yes, if both players agree to correct it.","Only the director may change it."],"answer":1,"why":"A signed slip is final unless, before submitting it, both players agree to correct an error on it.","rule":"5.4.1(a)"},{"q":"After the slip is handed in, the players realise the winner's and loser's scores were written the wrong way round. What can be done?","options":["They may ask the director to correct that error.","Nothing at all.","They cross it out and sign a new slip themselves."],"answer":0,"why":"After submission, players may petition the director to correct only an error where the winner's and loser's scores were accidentally reversed. The director may refuse if it would disrupt the tournament.","rule":"5.4.1(b)"},{"q":"Who hands in the result slip?","options":["The loser.","Whoever went first in the game.","The winner."],"answer":2,"why":"The winner must hand in the result slip before leaving the playing area.","rule":"5.4.2"},{"q":"Your opponent wants to recount only the last five turns. You do not agree. What are the choices?","options":["Recount the whole game, or not at all.","They may recount the five turns anyway.","The director recounts the five turns."],"answer":0,"why":"Partial recounts are only acceptable with both players' consent. If one refuses, the game is recounted in full or not at all.","rule":"5.5.2"}]},{"video":"conduct-and-offences","title":"Conduct: the three levels of offence","items":[{"q":"You are watching a game and see a player hide a tile in their hand. What should you do?","options":["Tell the opponent straight away.","Report it to the director. Do not step in yourself.","Stop the timer."],"answer":1,"why":"A third party who witnesses suspected cheating may not intervene directly, but must report it to the Tournament Director.","rule":"6.2.2(c), 4.9"},{"q":"A player lays down a word they are not sure of in a confident way, hoping you will not challenge. Is that unethical?","options":["No. Body language to give an impression is not generally considered unethical.","Yes. It is a Level 2 offence.","Yes. It is cheating."],"answer":0,"why":"Using non-verbal body language to give a particular impression, such as playing a word confidently, is not generally considered unethical.","rule":"6.3.2(d)"},{"q":"Your opponent keeps calling \"hold\" only to stop you from drawing tiles. What kind of offence is that?","options":["It is allowed.","Poor etiquette, Level 3.","Unethical behaviour, Level 2."],"answer":2,"why":"Calling hold solely to prevent the opponent from drawing is listed as unethical behaviour.","rule":"6.3.1(h)"},{"q":"A player deliberately looks inside the bag while drawing. What is that?","options":["Cheating, a Level 1 offence.","Poor etiquette, Level 3.","Allowed if the opponent does not object."],"answer":0,"why":"Looking inside the bag is listed as cheating. A player found cheating is ejected from the tournament.","rule":"6.2.1(f), 6.2.4"}]}];
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D"];
+let best = {};
+try { best = JSON.parse(localStorage.getItem("rules-quiz-best")) || {}; } catch(e){}
+function saveBest(){ try { localStorage.setItem("rules-quiz-best", JSON.stringify(best)); } catch(e){} }
+function shuffled(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+let run = null; // {key, title, items:[{q, options, answer, why, rule, topic}], i, right, missed:[]}
+
+function buildMenu(){
+  const list = $("list"); list.textContent = "";
+  BANK.forEach((g, n) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "row";
+    const num = document.createElement("span"); num.className = "num"; num.textContent = n + 1; num.setAttribute("aria-hidden", "true");
+    const name = document.createElement("span"); name.className = "name"; name.textContent = g.title;
+    const bs = document.createElement("span"); bs.className = "best";
+    bs.textContent = best[g.video] != null ? "Best " + best[g.video] + "/" + g.items.length : "";
+    b.append(num, name, bs);
+    b.addEventListener("click", () => { location.hash = g.video; });
+    list.appendChild(b);
+  });
+}
+function show(which){ ["menu","play","end"].forEach(id => $(id).hidden = id !== which); }
+
+function start(key){
+  let items, title;
+  if (key === "mixed"){
+    const all = []; BANK.forEach(g => g.items.forEach(it => all.push(Object.assign({topic:g.title}, it))));
+    items = shuffled(all).slice(0, 10); title = "Scenario trainer";
+  } else {
+    const g = BANK.find(x => x.video === key); if (!g) return menu();
+    items = g.items.map(it => Object.assign({topic:g.title}, it)); title = g.title;
+  }
+  // shuffle the options of each question, keeping track of the right one
+  items = items.map(it => {
+    const idx = shuffled(it.options.map((_, i) => i));
+    return Object.assign({}, it, { options: idx.map(i => it.options[i]), answer: idx.indexOf(it.answer) });
+  });
+  run = { key, title, items, i: 0, right: 0, missed: [] };
+  $("title").textContent = key === "mixed" ? "Scenario trainer" : "Quiz: " + title;
+  $("lede").hidden = true;
+  show("play"); ask();
+}
+function ask(){
+  const it = run.items[run.i];
+  $("p-topic").textContent = it.topic;
+  $("p-count").textContent = "Question " + (run.i + 1) + " of " + run.items.length;
+  $("q").textContent = it.q;
+  const opts = $("opts"); opts.textContent = "";
+  it.options.forEach((text, k) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt";
+    const m = document.createElement("span"); m.className = "mark"; m.textContent = LETTERS[k];
+    const t = document.createElement("span"); t.textContent = text;
+    b.append(m, t);
+    b.addEventListener("click", () => answer(k));
+    opts.appendChild(b);
+  });
+  $("fb").textContent = ""; $("b-next").hidden = true;
+  $("q").focus();
+}
+function answer(k){
+  const it = run.items[run.i]; const ok = k === it.answer;
+  [...$("opts").children].forEach((b, n) => {
+    b.disabled = true;
+    const m = b.querySelector(".mark");
+    if (n === it.answer){ b.classList.add("right"); m.textContent = "✓"; b.setAttribute("aria-label", "Correct answer: " + it.options[n]); }
+    else if (n === k){ b.classList.add("wrong"); m.textContent = "✗"; b.setAttribute("aria-label", "Your answer, not correct: " + it.options[n]); }
+    else b.classList.add("dim");
+  });
+  if (ok) run.right++; else run.missed.push(it);
+  const fb = $("fb"); fb.textContent = "";
+  const box = document.createElement("div"); box.className = "fb" + (ok ? "" : " bad");
+  const h = document.createElement("strong"); h.textContent = ok ? "Correct." : "Not quite.";
+  const p = document.createElement("p"); p.textContent = it.why;
+  const r = document.createElement("p"); r.className = "rule"; r.textContent = "Rule " + it.rule;
+  box.append(h, p, r); fb.appendChild(box);
+  const nb = $("b-next"); nb.hidden = false;
+  nb.textContent = run.i + 1 < run.items.length ? "Next question" : "See your score";
+  nb.focus();
+}
+function end(){
+  const n = run.items.length, r = run.right;
+  if (run.key !== "mixed"){ if (best[run.key] == null || r > best[run.key]){ best[run.key] = r; saveBest(); } }
+  $("e-topic").textContent = run.title;
+  $("e-score").textContent = r + " out of " + n;
+  $("e-line").textContent = r === n ? "Every ruling correct." : r >= n * 0.7 ? "Good. Look over the ones you missed." : "Worth another look at these rules.";
+  const box = $("e-missed"); box.textContent = "";
+  if (run.missed.length){
+    const h = document.createElement("h2"); h.textContent = "Rules to review"; h.style.marginBottom = "8px";
+    const ul = document.createElement("ul"); ul.className = "missed";
+    run.missed.forEach(it => {
+      const li = document.createElement("li");
+      const q = document.createElement("div"); q.textContent = it.q; q.style.fontWeight = "600";
+      const a = document.createElement("div"); a.textContent = it.options[it.answer];
+      const rr = document.createElement("div"); rr.className = "rule"; rr.textContent = "Rule " + it.rule + " · " + it.topic;
+      li.append(q, a, rr); ul.appendChild(li);
+    });
+    box.append(h, ul);
+  }
+  show("end"); $("e-score").focus();
+}
+function menu(){
+  run = null; $("title").textContent = "Rules trainer"; $("lede").hidden = false;
+  buildMenu(); show("menu");
+}
+$("b-next").addEventListener("click", () => { run.i++; if (run.i < run.items.length) ask(); else end(); });
+$("b-quit").addEventListener("click", () => { location.hash = ""; });
+$("b-menu").addEventListener("click", () => { location.hash = ""; });
+$("b-again").addEventListener("click", () => start(run.key));
+$("start-mixed").addEventListener("click", () => { location.hash = "mixed"; });
+function route(){
+  const key = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (key === "mixed" || BANK.some(g => g.video === key)) start(key); else menu();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anagram trainer · Scrabble resources</title>
+<meta name="description" content="Unscramble seven tiles into a seven-letter Scrabble word. Racks come from eight high-probability bingo stems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f1;--surface:#ffffff;--ink:#14233b;--muted:#586377;--line:#d9dfd6;
+  --accent:#1c7a45;--accent-ink:#ffffff;--tile:#f2dfae;--tile-ink:#2a2110;--paper:#e9ece6;
+  --bad:#a3271f;--good:#1c7a45;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1826;--surface:#182436;--ink:#eef1ea;--muted:#a3adbd;--line:#2b3a51;
+    --accent:#4cc27e;--accent-ink:#0b1a12;--tile:#e9d394;--tile-ink:#2a2110;--paper:#223149;
+    --bad:#ff9a8f;--good:#4cc27e;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:22px}
+a.back{color:var(--accent);font-weight:700;text-decoration:none;align-self:flex-start}
+a.back:hover{text-decoration:underline}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0}
+.lede{margin:0;color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.btn{appearance:none;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:.98rem;padding:10px 16px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent)}
+[hidden]{display:none!important}
+
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-family:var(--display);font-size:1.5rem;line-height:1.1}
+.stats span{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.rowlabel{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:6px}
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:460px}
+.tile,.slot{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;position:relative;font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,6vw,1.9rem);padding:0}
+.tile{appearance:none;border:0;background:var(--tile);color:var(--tile-ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16);cursor:pointer}
+.tile small{position:absolute;right:5px;bottom:2px;font-size:.6rem;font-weight:700;font-family:var(--body)}
+.tile.used{visibility:hidden}
+.slot{border:2px dashed var(--line);background:transparent}
+.slot .tile{width:100%;height:100%}
+.slot.hint .tile{outline:2px solid var(--accent)}
+.msg{min-height:3em;font-weight:600}
+.msg.good{color:var(--good)} .msg.bad{color:var(--bad)}
+.answers{display:flex;gap:8px 14px;flex-wrap:wrap;font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.04em}
+.answers span.got{color:var(--good)}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.shake{animation:shake .3s}
+@media (prefers-reduced-motion: reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Scrabble resources</a>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Anagram trainer</h1>
+    <p class="lede">Seven tiles, one seven-letter word. Tap the tiles or type the letters. Some racks make more than one word, and any of them counts.</p>
+  </header>
+
+  <div class="card">
+    <div class="stats" aria-live="off">
+      <div><b id="s-solved">0</b><span>Solved</span></div>
+      <div><b id="s-streak">0</b><span>Streak</span></div>
+      <div><b id="s-best">0</b><span>Best streak</span></div>
+    </div>
+    <div>
+      <div class="rowlabel">Your word</div>
+      <div class="tiles" id="slots" aria-label="Your word"></div>
+    </div>
+    <div>
+      <div class="rowlabel">Your rack <span id="count" style="text-transform:none;letter-spacing:0;font-weight:600"></span></div>
+      <div class="tiles" id="rack" aria-label="Your rack"></div>
+    </div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button class="btn ghost" id="b-shuffle" type="button">Shuffle</button>
+      <button class="btn ghost" id="b-clear" type="button">Clear</button>
+      <button class="btn ghost" id="b-hint" type="button">Hint</button>
+      <button class="btn ghost" id="b-show" type="button">Show answer</button>
+      <button class="btn" id="b-next" type="button" hidden>Next rack</button>
+    </div>
+  </div>
+
+  <footer>
+    The racks come from the eight stems on the <a href="files/bingo-stems.pdf">Bingo stems sheet</a>: 141 racks and 442 words, all valid in Collins Scrabble Words 2024. Your score is kept on this device only.
+  </footer>
+</div>
+<script>
+const RACKS = {"AEILNRT":["ENTRAIL","LATRINE","RATLINE","RELIANT","RETINAL","TRENAIL"],"AEINRRT":["RETRAIN","TERRAIN","TRAINER"],"AEINRST":["ANESTRI","ANTSIER","NASTIER","RATINES","RESIANT","RETAINS","RETINAS","RETSINA","STAINER","STARNIE","STEARIN"],"ABEINRT":["ATEBRIN"],"AEEINRT":["ARENITE","RETINAE","TRAINEE"],"AEIJNRT":["JANTIER","NARTJIE"],"AEINRTT":["INTREAT","ITERANT","NATTIER","NITRATE","TARTINE","TERTIAN"],"ACEINRT":["CANTIER","CERATIN","CERTAIN","CREATIN","CRINATE","NACRITE","TACRINE"],"AEHINRT":["HAIRNET","INEARTH","THERIAN"],"AEINNRT":["ENTRAIN","TRANNIE"],"AEINPRT":["INAPTER","PAINTER","PERTAIN","REPAINT"],"AEINRTU":["RUINATE","TAURINE","URANITE","URINATE"],"AEGINRT":["GRANITE","GRATINE","INGRATE","TANGIER","TEARING"],"AEINORT":["NOTAIRE","OTARINE"],"AEFINRT":["FAINTER","FENITAR"],"AEIKNRT":["KERATIN"],"ADEINRT":["ANTIRED","DETRAIN","TRAINED"],"AEIMNRT":["MERANTI","MINARET","RAIMENT"],"AEINRTW":["TAWNIER","TINWARE"],"AEIINRT":["INERTIA"],"AEIMNST":["ETAMINS","INMATES","MAINEST","MANTIES","TAMEINS","TAMINES"],"AEINPST":["PANTIES","PATINES","SAPIENT","SPINATE"],"AEIKNST":["INTAKES","KENTIAS","TANKIES"],"AEINNST":["INANEST","NANITES","STANINE","TANNIES"],"AEINSTV":["NAIVEST","NATIVES","VAINEST"],"AAEINST":["ENTASIA","TAENIAS"],"AEINSTU":["AUNTIES","SINUATE"],"AEGINST":["EASTING","EATINGS","GAINEST","GENISTA","INGATES","INGESTA","SEATING","TAGINES","TANGIES","TEASING","TSIGANE"],"ADEINST":["DESTAIN","DETAINS","INSTEAD","NIDATES","SAINTED","SATINED","STAINED"],"AEILNST":["EASTLIN","ELASTIN","ENTAILS","NAILSET","SALIENT","SALTINE","SLAINTE","STANIEL","TENAILS"],"AEINSTW":["AWNIEST","TAWNIES","WANIEST","WANTIES"],"AEFINST":["FAINEST","FANSITE","NAIFEST"],"AEINSST":["ENTASIS","NASTIES","SEITANS","SESTINA","TANSIES","TISANES"],"AEINSTX":["ANTISEX","SEXTAIN"],"AEINSTZ":["ZANIEST","ZEATINS"],"ACEINST":["ACETINS","CANIEST","CINEAST"],"AEIJNST":["JANTIES","TAJINES"],"ABEINST":["BANTIES","BASINET","BESAINT","BESTAIN"],"AEIINST":["ISATINE"],"AEHINST":["HENTAIS","SHEITAN","STHENIA"],"AEINSTT":["INSTATE","SATINET","TANTIES"],"AEEINST":["ETESIAN"],"AEINOST":["ATONIES"],"AEIRSTT":["ARTIEST","ARTISTE","ATTIRES","IRATEST","RATITES","STRIATE","TASTIER","TERTIAS"],"AAEIRST":["ARISTAE","ASTERIA","ATRESIA"],"AEGIRST":["AGISTER","AIGRETS","GAITERS","SEAGIRT","STAGIER","STRIGAE","TIRAGES","TRIAGES"],"AEIMRST":["IMARETS","MAESTRI","MAISTER","MASTIER","MISRATE","SEMITAR","SMARTIE"],"AEIRSTW":["WAISTER","WAITERS","WARIEST","WASTRIE"],"AEIORST":["OARIEST","OTARIES","ROASTIE"],"ADEIRST":["ARIDEST","ASTERID","ASTRIDE","DIASTER","DISRATE","STAIDER","STAIRED","TARDIES","TIRADES","TRADIES"],"AEIRSST":["ARSIEST","ARTSIES","SAIREST","SATIRES","TIRASSE"],"ABEIRST":["BAITERS","BARITES","REBAITS","TERBIAS"],"AEILRST":["REALIST","RETAILS","SALTIER","SALTIRE","SLATIER","TAILERS"],"AEIPRST":["PAIREST","PARTIES","PASTIER","PIASTER","PIASTRE","PIRATES","PRATIES","RAPIEST","TRAIPSE"],"AEIRSTV":["RAVIEST","TAIVERS","VASTIER","VERITAS"],"AEEIRST":["AERIEST","SERIATE"],"ACEIRST":["ATRESIC","CRISTAE","RACIEST","STEARIC"],"AEIRRST":["ARTSIER","SERRATI","TARRIES","TARSIER"],"AEIKRST":["ARKITES","KARITES"],"AEIIRST":["AIRIEST","IRISATE"],"AEFIRST":["FAIREST"],"AEHIRST":["HASTIER","SHERIAT"],"EHIORST":["HERIOTS","HOISTER","SHORTIE","TOSHIER"],"DEIORST":["EDITORS","ROISTED","ROSITED","SORTIED","STEROID","STORIED","TRIODES"],"EIORRST":["RIOTERS","ROISTER","RORIEST"],"EINORST":["NORITES","OESTRIN","ORIENTS","STONIER","TERSION","TRIONES"],"EIORSTW":["OWRIEST","TOWSIER"],"EIOPRST":["PERIOST","PORIEST","PROSTIE","REPOSIT","RIPOSTE","ROPIEST"],"EILORST":["ESTRIOL","LOITERS","TOILERS"],"CEIORST":["CORSITE","EROTICS","TERCIOS"],"EIMORST":["EROTISM","MOISTER","MORTISE","TRISOME"],"EIORSTT":["STOITER","TORTIES"],"EIOORST":["OORIEST","ROOTIES","SOOTIER","TOORIES"],"EIORSTV":["TORSIVE"],"EIORSST":["ROESTIS","ROSIEST","SIROSET","SORITES","SORTIES","STORIES","TOSSIER","TRIOSES"],"EIORSTU":["OURIEST","STOURIE","TOURIES","TOUSIER"],"BEIORST":["BROIEST","ORBIEST","SORBITE"],"EIIORST":["RIOTISE"],"EEIORST":["EROTISE"],"EFIORST":["FOISTER","FORTIES","TROFIES"],"EGIORST":["GOITERS","GOITRES","GORIEST"],"EIKORST":["ROKIEST"],"AEEEIRT":["EATERIE"],"ABEEIRT":["BEATIER","EBRIATE"],"AEEIRTT":["ARIETTE","ITERATE"],"AEEIRTV":["EVIRATE"],"AEEIMRT":["EMERITA","EMIRATE","MEATIER"],"AEEILRT":["ATELIER","REALTIE"],"AEEIRRT":["TEARIER"],"AEEIORT":["ETAERIO"],"AEEIPRT":["PEATIER"],"ADEIMNR":["ADERMIN","INARMED"],"ADEGINR":["AREDING","DEARING","DERAIGN","EARDING","GRADINE","GRAINED","READING"],"ADDEINR":["DANDIER","DRAINED"],"ADEINRR":["DRAINER","RANDIER"],"ADEINRS":["RANDIES","SANDIER","SARDINE"],"ACDEINR":["CAIRNED","CARNIED","DANCIER"],"ABDEINR":["BANDIER","BRAINED"],"ADEHINR":["HANDIER"],"ADEINPR":["PARDINE"],"ADEINNR":["NARDINE"],"AADEINR":["ARANEID"],"ADEIINR":["DENARII"],"ADEINRV":["INVADER","RAVINED"],"ADEFINR":["FRIANDE"],"ADEINRU":["UNAIRED","URANIDE"],"ADEINOR":["ANEROID"],"AEGILNR":["ALIGNER","ENGRAIL","LAERING","LEARING","NARGILE","REALIGN","REGINAL"],"AEILNOR":["AILERON","ALERION","ALIENOR"],"AEIILNR":["AIRLINE"],"AEILNRS":["ALINERS","NAILERS","RENAILS"],"AEILLNR":["RALLINE"],"AEHILNR":["HERNIAL","INHALER"],"AEILNRY":["INLAYER","NAILERY"],"AEILNRX":["RELAXIN"],"AEILNRV":["RAVELIN"],"AEILMNR":["MANLIER","MARLINE","MINERAL","RAILMEN"],"AEILNRR":["LARNIER"],"AEILNPR":["PEARLIN","PLAINER","PRALINE"],"AEIKLNR":["LANKIER"],"ACEILNR":["CARLINE"],"AEEILNR":["ALIENER"],"AEILNRW":["LAWNIER"],"EINORRS":["IRONERS","ROSINER"],"EIINORS":["IONISER","IRONIES","IRONISE","NOISIER"],"EINORSV":["ENVIROS","RENVOIS","VERSION"],"CEINORS":["COINERS","CRINOSE","CRONIES","ORCEINS","ORCINES","RECOINS","SERICON"],"EINORSW":["SNOWIER"],"EINORSU":["URINOSE"],"EINORSS":["ORNISES","SENIORS","SONERIS","SONSIER"],"EIMNORS":["MERINOS","MERSION","NORMIES"],"DEINORS":["DINEROS","DONSIER","INDORSE","ORDINES","ROSINED","SORDINE"],"EINOPRS":["ORPINES","PIONERS","PROINES"],"EILNORS":["LIENORS","NEROLIS","SONLIER"],"EHINORS":["HEROINS","INSHORE"],"EGINORS":["ERINGOS","IGNORES","REGIONS","SIGNORE"],"EINOORS":["EROSION"],"EINNORS":["RONNIES"],"EIJNORS":["JOINERS","REJOINS"],"AEINORS":["ERASION"],"EINORSX":["OREXINS"]};
+const VAL = {A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,I:1,J:8,K:5,L:1,M:3,N:1,O:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10};
+const $ = id => document.getElementById(id);
+const keys = Object.keys(RACKS);
+let stats = {solved:0, streak:0, best:0};
+try { const s = JSON.parse(localStorage.getItem("anagram-stats")); if (s && typeof s.solved === "number") stats = s; } catch(e){}
+function save(){ try { localStorage.setItem("anagram-stats", JSON.stringify(stats)); } catch(e){} }
+function showStats(){ $("s-solved").textContent = stats.solved; $("s-streak").textContent = stats.streak; $("s-best").textContent = stats.best; }
+
+let queue = [], cur = null, order = [], picked = [], done = false, helped = false, hintN = 0;
+function shuffled(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function scramble(){
+  // never show the rack already spelling an answer
+  let o, tries = 0;
+  do { o = shuffled(cur.split("")); tries++; } while (RACKS[cur].includes(o.join("")) && tries < 20);
+  return o;
+}
+function next(){
+  if (!queue.length) queue = shuffled(keys);
+  cur = queue.pop(); order = scramble(); picked = []; done = false; helped = false; hintN = 0;
+  const n = RACKS[cur].length;
+  $("count").textContent = n === 1 ? "· makes 1 word" : "· makes " + n + " words";
+  setMsg("", "");
+  $("b-next").hidden = true;
+  ["b-shuffle","b-clear","b-hint","b-show"].forEach(b => $(b).disabled = false);
+  render();
+}
+function setMsg(text, cls, answers, got){
+  const m = $("msg"); m.className = "msg " + (cls || ""); m.textContent = text;
+  if (answers){
+    const box = document.createElement("div"); box.className = "answers";
+    answers.forEach(w => { const s = document.createElement("span"); s.textContent = w; if (w === got) s.className = "got"; box.appendChild(s); });
+    m.appendChild(box);
+  }
+}
+function tileEl(letter, label){
+  const b = document.createElement("button"); b.type = "button"; b.className = "tile"; b.textContent = letter;
+  const v = document.createElement("small"); v.textContent = VAL[letter]; b.appendChild(v);
+  b.setAttribute("aria-label", label + " " + letter);
+  return b;
+}
+function render(){
+  const rack = $("rack"), slots = $("slots"); rack.textContent = ""; slots.textContent = "";
+  order.forEach((l, i) => {
+    const t = tileEl(l, "Add");
+    if (picked.includes(i)) { t.classList.add("used"); t.tabIndex = -1; t.setAttribute("aria-hidden", "true"); }
+    t.disabled = done;
+    t.addEventListener("click", () => pick(i));
+    rack.appendChild(t);
+  });
+  for (let k = 0; k < 7; k++){
+    const s = document.createElement("div"); s.className = "slot" + (k < hintN ? " hint" : "");
+    if (k < picked.length){
+      const t = tileEl(order[picked[k]], "Remove");
+      t.disabled = done || k < hintN;
+      t.addEventListener("click", () => unpick(k));
+      s.appendChild(t);
+    }
+    slots.appendChild(s);
+  }
+}
+function pick(i){
+  if (done || picked.includes(i) || picked.length >= 7) return;
+  picked.push(i); render();
+  if (picked.length === 7) check();
+}
+function unpick(k){
+  if (done || k < hintN) return;
+  picked.splice(k, 1); render(); setMsg("", "");
+}
+function check(){
+  const w = picked.map(i => order[i]).join("");
+  const ans = RACKS[cur];
+  if (ans.includes(w)){
+    done = true;
+    if (!helped){ stats.solved++; stats.streak++; if (stats.streak > stats.best) stats.best = stats.streak; save(); showStats(); }
+    const others = ans.length > 1 ? " This rack makes:" : "";
+    setMsg((helped ? "Correct, with a hint." : "Correct!") + others, "good", ans.length > 1 ? ans : null, w);
+    finish();
+  } else {
+    setMsg(w + " is not a word. Take some tiles back and try again.", "bad");
+    const s = $("slots"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake");
+  }
+}
+function finish(){
+  render();
+  ["b-shuffle","b-clear","b-hint","b-show"].forEach(b => $(b).disabled = true);
+  $("b-next").hidden = false; $("b-next").focus();
+}
+$("b-shuffle").addEventListener("click", () => {
+  if (done) return;
+  // keep picked tiles in place, reshuffle the rest
+  const letters = picked.map(i => order[i]);
+  const rest = shuffled(order.filter((_, i) => !picked.includes(i)));
+  order = letters.concat(rest); picked = letters.map((_, i) => i); render();
+});
+$("b-clear").addEventListener("click", () => { if (done) return; picked = picked.slice(0, hintN); render(); setMsg("", ""); });
+$("b-hint").addEventListener("click", () => {
+  if (done) return;
+  helped = true; if (stats.streak){ stats.streak = 0; save(); showStats(); }
+  const target = RACKS[cur][0];
+  hintN = Math.min(hintN + 1, 6);
+  const used = []; const np = [];
+  for (let k = 0; k < hintN; k++){
+    const i = order.findIndex((l, idx) => l === target[k] && !used.includes(idx));
+    used.push(i); np.push(i);
+  }
+  picked = np; render();
+  setMsg(hintN === 1 ? "The word starts with " + target[0] + "." : "The word starts with " + target.slice(0, hintN) + ".", "");
+  if (hintN >= 6) $("b-hint").disabled = true;
+});
+$("b-show").addEventListener("click", () => {
+  if (done) return;
+  done = true; helped = true; if (stats.streak){ stats.streak = 0; save(); showStats(); }
+  const ans = RACKS[cur]; const target = ans[0];
+  const used = []; picked = target.split("").map(ch => { const i = order.findIndex((l, idx) => l === ch && !used.includes(idx)); used.push(i); return i; });
+  hintN = 0;
+  setMsg(ans.length > 1 ? "This rack makes:" : "The word is " + target + ".", "", ans.length > 1 ? ans : null);
+  finish();
+});
+$("b-next").addEventListener("click", next);
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (done){ if (e.key === "Enter" && document.activeElement !== $("b-next")) { e.preventDefault(); next(); } return; }
+  const k = e.key.toUpperCase();
+  if (/^[A-Z]$/.test(k)){
+    const i = order.findIndex((l, idx) => l === k && !picked.includes(idx));
+    if (i >= 0){ e.preventDefault(); pick(i); }
+  } else if (e.key === "Backspace"){
+    if (picked.length > hintN){ e.preventDefault(); unpick(picked.length - 1); }
+  }
+});
+showStats(); next();
+</script>
+</body>
+</html>
