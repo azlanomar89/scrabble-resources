@@ -49,6 +49,7 @@ jobs:
           /|15000|Scrabble resources
           /anagram.html|15000|Anagram trainer
           /rules-quiz.html|25000|Rules trainer
+          /glossary.html|20000|Glossary
           /files/rules-quick-reference.pdf|100000|
           /thumbs/scoresheet.jpg|10000|
           LIST

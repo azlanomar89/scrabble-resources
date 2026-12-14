@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Scrabble resources</title>
+<meta name="description" content="A glossary of tournament Scrabble terms for players and directors, from alphagram to zero-score turn, with WESPA rule numbers where a rule applies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f1;--surface:#ffffff;--ink:#14233b;--muted:#586377;--line:#d9dfd6;
+  --accent:#1c7a45;--accent-ink:#ffffff;--tile:#f2dfae;--tile-ink:#2a2110;--paper:#e9ece6;
+  --bad:#a3271f;--good:#1c7a45;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1826;--surface:#182436;--ink:#eef1ea;--muted:#a3adbd;--line:#2b3a51;
+    --accent:#4cc27e;--accent-ink:#0b1a12;--tile:#e9d394;--tile-ink:#2a2110;--paper:#223149;
+    --bad:#ff9a8f;--good:#4cc27e;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:22px}
+a.back{color:var(--accent);font-weight:700;text-decoration:none;align-self:flex-start}
+a.back:hover{text-decoration:underline}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0}
+.lede{margin:0;color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.btn{appearance:none;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:.98rem;padding:10px 16px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--accent)}
+[hidden]{display:none!important}
+
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;max-width:460px}
+.search:focus-within{border-color:var(--accent);outline:3px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;padding:12px 0;outline:none}
+.seg{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg button{appearance:none;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px}
+.seg button:hover{border-color:var(--accent)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.count{color:var(--muted);font-size:.9rem}
+.letter{display:flex;align-items:center;gap:12px;margin:14px 0 2px}
+.letter span{flex:none;width:38px;height:38px;border-radius:7px;background:var(--tile);color:var(--tile-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.3rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+.letter::after{content:"";flex:1;border-top:2px solid var(--line)}
+dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;scroll-margin-top:16px}
+.term:target{border-color:var(--accent);border-width:2px;padding:13px 15px}
+.term dt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--display);font-weight:800;font-size:1.15rem}
+.term dt .cat{font-family:var(--body);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1.5px solid currentColor;border-radius:999px;padding:1px 8px}
+.term dd{margin:6px 0 0}
+.term .extra{margin-top:8px;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.term .rule{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;color:var(--accent)}
+.term .extra a{color:var(--accent);font-weight:600}
+.empty{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Scrabble resources</a>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <h1>Glossary</h1>
+    <p class="lede">76 terms you will hear at a Scrabble tournament, in plain words. Where a term comes from the rules, the WESPA rule number is given.</p>
+    <label class="search" for="q">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="Search the glossary" autocomplete="off">
+    </label>
+    <div class="seg" role="group" aria-label="Show terms about" id="cats"></div>
+    <div class="count" id="count" role="status"></div>
+  </header>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>No term matches that search.</p>
+  <footer>
+    Rule numbers refer to the <a href="https://wespa.org/docs/WESPA%20Rules-V5.1.pdf" target="_blank" rel="noopener">WESPA Game Rules v5.1</a>. Example words are valid in Collins Scrabble Words 2024. At a tournament, the rulebook and the director's ruling come first.
+  </footer>
+</div>
+<script>
+const TERMS = [{"t":"Adjudication","c":"Rules","d":"Checking a challenged word against the official word list. Players can do it themselves on a device (self-adjudication), or an external adjudicator such as the director can do it, with a runner carrying the challenge slip.","r":"3.11"},{"t":"Alphagram","c":"Words","d":"The letters of a word put in alphabetical order. AEINRST is the alphagram of RETAINS, NASTIER and nine other words. Players use alphagrams to study anagrams."},{"t":"Anagram","c":"Words","d":"A word made from exactly the same letters as another word. LEMON and MELON are anagrams."},{"t":"Back hook","c":"Words","d":"A letter added to the end of a word to make a new word. S is a back hook for HOUSE, making HOUSES.","see":["Hook","Front hook"]},{"t":"Bag","c":"Play","d":"The tile bag. It must be opaque. When drawing, hold it with the rim at or above eye level, look away from it and keep it in your opponent's view.","r":"1.3.5, 3.9.1"},{"t":"Bingo","c":"Scoring","d":"A play that uses all seven tiles from your rack in one turn. It scores a 50-point bonus on top of the score for the play. Also called a bonus.","see":["Natural","Stem"]},{"t":"Blank","c":"Play","d":"One of the two tiles with no letter. It can stand for any letter and scores 0. You must declare which letter it is, in writing, before you press the timer.","r":"3.8","see":["Blank designation slip"]},{"t":"Blank designation slip","c":"Tournament","d":"A printed slip with the alphabet on it. You circle the letter your blank stands for and leave the slip in view of both players for the whole game.","r":"3.8"},{"t":"Block","c":"Strategy","d":"To play tiles so that your opponent cannot use a good part of the board, such as a triple-word square or a place for a bingo."},{"t":"Bonus","c":"Scoring","d":"The 50 points for playing all seven tiles in one turn. Also another name for the play itself.","see":["Bingo"]},{"t":"Bye","c":"Tournament","d":"A round in which a player has no opponent, usually because there is an odd number of players. The tournament decides what score a bye is worth."},{"t":"Challenge","c":"Rules","d":"Asking for a play to be checked because you think a word is not valid. If any challenged word is not valid, the tiles come off the board and the player loses that turn.","r":"3.10, 3.11","see":["Hold","Challenge penalty"]},{"t":"Challenge penalty","c":"Rules","d":"The penalty if you challenge and the play turns out to be valid. It varies by tournament. The preferred international norm is 5 points for each word you challenged, usually added to your opponent's score.","r":"3.10.13"},{"t":"Challenge slip","c":"Tournament","d":"A slip of paper on which the challenged words are written before they are checked.","r":"3.11"},{"t":"Cheating","c":"Rules","d":"A deliberate, bad-faith breach of the rules, such as looking inside the bag, hiding tiles or knowingly giving a wrong score. It is a Level 1 offence, and a player found cheating is ejected from the tournament.","r":"6.2"},{"t":"Closed board","c":"Strategy","d":"A board with few places left to make high-scoring plays or bingos. The player who is ahead often tries to close the board.","see":["Open board"]},{"t":"Collins","c":"Words","d":"Collins Scrabble Words, the word list used in most countries outside North America. It is often shortened to CSW with the year of the edition, such as CSW24.","see":["Word source"]},{"t":"Courtesy draw","c":"Rules","d":"If your opponent has called hold on your play, you may draw your new tiles 30 seconds after you pressed the timer. You must keep them apart from your rack until the hold is released.","r":"3.10.6","see":["Hold"]},{"t":"Cross-word","c":"Scoring","d":"A word formed at right angles to your main word when one of your new tiles touches tiles already on the board. You score every cross-word your play makes."},{"t":"Cumulative score","c":"Scoring","d":"Your running total after each turn. Both players must write the score for each turn and the cumulative score until the bag is empty.","r":"3.5"},{"t":"Director","c":"Tournament","d":"The Tournament Director, the person who runs the event and rules on problems. During a tournament the director's decision is final.","r":"6.1.2, 6.5"},{"t":"Double-double","c":"Scoring","d":"A play that covers two double-word squares at once. The word score is doubled and doubled again, so it is worth four times its value."},{"t":"Double letter","c":"Scoring","d":"A premium square that doubles the value of the tile placed on it. Shown as DL.","see":["Premium square"]},{"t":"Double word","c":"Scoring","d":"A premium square that doubles the score of the whole word. The centre square is a double-word square. Shown as DW.","see":["Premium square"]},{"t":"Draw","c":"Play","d":"To take new tiles from the bag after your play. In a tournament, the draw can also mean the list of who plays whom in a round.","see":["Overdraw","Underdraw"]},{"t":"Dump","c":"Strategy","d":"A play made mainly to get rid of awkward tiles, for a small score."},{"t":"Endgame","c":"Strategy","d":"The last part of the game, after the bag is empty. Each player can work out the other's tiles by tile tracking.","see":["Tile tracking","Playing out"]},{"t":"Exchange","c":"Play","d":"Using your turn to swap some or all of your tiles for new ones. It scores zero and is only allowed when the bag holds at least seven tiles.","r":"3.2"},{"t":"Extension","c":"Words","d":"Adding several letters to the front or back of a word already on the board, such as turning HOUSE into DOGHOUSE."},{"t":"Fishing","c":"Strategy","d":"Playing only one or two tiles for a small score, hoping to draw the tile you need for a bingo next turn."},{"t":"Flash-draw","c":"Rules","d":"Drawing your new tiles before you have written down your score, or writing the score in advance. Your opponent can still challenge the play even after you have drawn.","r":"3.10.2"},{"t":"Forfeit","c":"Tournament","d":"A game lost without being played to the end, for example by arriving too late or by going 10 minutes over your time.","r":"2.3, 5.3.3"},{"t":"Front hook","c":"Words","d":"A letter added to the front of a word to make a new word. C is a front hook for HAIR, making CHAIR.","see":["Hook","Back hook"]},{"t":"Hold","c":"Rules","d":"What you say when you are thinking about challenging. It warns your opponent not to draw tiles. You release it by clearly saying accept or okay, or you go on to challenge.","r":"3.10.5","see":["Challenge","Courtesy draw"]},{"t":"Hook","c":"Words","d":"A single letter that can be added to the front or back of a word to make another word. Hooks let you play a new word at right angles and score both.","see":["Front hook","Back hook"]},{"t":"Hot spot","c":"Strategy","d":"A place on the board where a high score is available, often next to a triple-word square or where a high-value tile can sit on a premium square."},{"t":"Leave","c":"Strategy","d":"The tiles that stay on your rack after you make a play. A good leave, such as a blank or an S with balanced vowels and consonants, makes the next turn easier."},{"t":"Natural","c":"Scoring","d":"A bingo played without using a blank.","see":["Bingo"]},{"t":"Neutralise","c":"Rules","d":"To stop the timer so that neither player's time is running. This is allowed for reasons such as issuing a challenge, correcting an overdraw or calling the director.","r":"1.4.3, 4.1"},{"t":"Nine-timer","c":"Scoring","d":"A play that covers two triple-word squares at once. The word score is tripled and tripled again, so it is worth nine times its value. Also called a triple-triple."},{"t":"Open board","c":"Strategy","d":"A board with many places to make high-scoring plays or bingos. The player who is behind often tries to open the board.","see":["Closed board"]},{"t":"Out of order","c":"Rules","d":"Drawing tiles before it is your turn to draw, for example before your opponent has drawn theirs.","r":"3.9.10"},{"t":"Overdraw","c":"Rules","d":"Drawing more tiles than you should. You must tell your opponent. The timer is stopped, and your opponent chooses which tiles go back in the bag.","r":"3.9.5, 3.9.7"},{"t":"Overtime","c":"Rules","d":"Time used beyond your assigned game time. You lose 10 points for each minute or part of a minute, and you lose the game if you go 10 minutes over.","r":"5.3"},{"t":"Parallel play","c":"Strategy","d":"A word placed alongside a word already on the board, so that the touching tiles form several short words. You score each of those words."},{"t":"Pass","c":"Play","d":"Using your turn to do nothing. You announce the pass, press the timer and record it. A pass scores zero.","r":"3.3"},{"t":"Phoney","c":"Words","d":"A word that is not in the official word list. If a phoney is played and not challenged, it stays on the board and scores as normal."},{"t":"Playing out","c":"Rules","d":"Playing all your remaining tiles when the bag is empty, which ends the game. You neutralise the timer, and your opponent's unplayed tiles are counted towards your score. Also called going out.","r":"5.1"},{"t":"Poor etiquette","c":"Rules","d":"A lack of courtesy, such as arriving late on purpose, placing tiles untidily or holding a loud post-game discussion. It is a Level 3 offence and usually brings no more than a warning.","r":"6.4"},{"t":"Power tiles","c":"Strategy","d":"The ten most valuable tiles to draw: the two blanks, the four S tiles, and J, Q, X and Z."},{"t":"Pre-endgame","c":"Strategy","d":"The few turns before the bag runs out, when players plan for who will empty the bag and what tiles they may be left with."},{"t":"Premium square","c":"Scoring","d":"A coloured square that multiplies the value of a tile or a word: double letter, triple letter, double word or triple word. It counts only on the turn a tile is first placed on it."},{"t":"Rack","c":"Play","d":"The stand that holds your tiles, and the tiles on it. Your opponent must be able to see how many tiles are on your rack.","r":"1.3.4"},{"t":"Rack balance","c":"Strategy","d":"Keeping a useful mix of vowels and consonants on your rack, without too many copies of the same letter."},{"t":"Rating","c":"Tournament","d":"A number that measures a player's strength, worked out from results in rated tournaments."},{"t":"Recount","c":"Rules","d":"Adding up the scores of the game again when it is over. Either player may ask for one. A partial recount needs both players to agree.","r":"5.5"},{"t":"Result slip","c":"Tournament","d":"The slip on which both players write the final scores and sign. Once both have signed, it is final, apart from two narrow exceptions. The winner hands it in.","r":"5.4"},{"t":"Round robin","c":"Tournament","d":"A tournament format in which every player plays every other player."},{"t":"Runner","c":"Tournament","d":"A helper who carries a challenge slip from the table to the person checking the words and brings back the result.","r":"3.11.2"},{"t":"Score sheet","c":"Tournament","d":"The paper on which you record each turn's score and the cumulative scores. It may include a list for tile tracking.","r":"1.5.1"},{"t":"Self-adjudication","c":"Rules","d":"The two players check a challenged word themselves on a computer or smart device. The challenger types the words and the other player confirms them before the result is shown.","r":"3.11.1"},{"t":"Set-up","c":"Strategy","d":"A play that creates a good spot for a tile you are keeping on your rack, to be used on a later turn."},{"t":"Spread","c":"Tournament","d":"The difference between the two final scores in a game. A player's total spread over the tournament is used to separate players with the same number of wins."},{"t":"Stem","c":"Words","d":"A group of six letters that makes a seven-letter word with many different seventh letters. RETINA, TISANE and SATIRE are well-known stems.","see":["Bingo"]},{"t":"Swiss pairing","c":"Tournament","d":"A way of pairing each round so that players with similar results so far meet each other."},{"t":"Tile check","c":"Tournament","d":"Laying the tiles out on the board after the game, in four 5 by 5 squares or one 10 by 10 square, to show that all 100 are there for the next game.","r":"5.6"},{"t":"Tile tracking","c":"Strategy","d":"Crossing off each tile as it is played, so that you know which tiles are still in the bag or on your opponent's rack.","r":"1.5.1, 1.5.2, 3.1.1"},{"t":"Timer","c":"Play","d":"The clock that measures each player's time. Pressing it makes your move final and starts your opponent's time. You must still write down the score and draw your tiles.","r":"1.4, 3.4.1"},{"t":"Triple letter","c":"Scoring","d":"A premium square that triples the value of the tile placed on it. Shown as TL.","see":["Premium square"]},{"t":"Triple word","c":"Scoring","d":"A premium square that triples the score of the whole word. Shown as TW.","see":["Premium square"]},{"t":"Turnover","c":"Strategy","d":"The number of tiles you play in a turn. High turnover means you draw more new tiles, which gives more chances of drawing the blanks and other power tiles."},{"t":"Underdraw","c":"Rules","d":"Drawing fewer tiles than you should. You must tell your opponent when you notice.","r":"3.9.8, 3.9.9"},{"t":"Unethical behaviour","c":"Rules","d":"Acting against the spirit of fair play, such as distracting your opponent, misleading talk, or calling hold only to stop a draw. It is a Level 2 offence.","r":"6.3"},{"t":"Vowel dump","c":"Strategy","d":"A play that gets rid of several vowels at once when you have too many."},{"t":"Word source","c":"Words","d":"The official word list for a tournament. Under WESPA rules it is Collins Scrabble Words, and tournaments must not depart from it.","r":"1.2","see":["Collins"]},{"t":"Zero-score turn","c":"Rules","d":"A pass, an exchange, or a play that is taken off after a successful challenge. Six zero-score turns in a row end the game.","r":"5.2"}];
+const $ = id => document.getElementById(id);
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const CATS = ["All"].concat([...new Set(TERMS.map(t => t.c))].sort());
+let cat = "All";
+function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+CATS.forEach(c => {
+  const b = el("button", "", c === "All" ? "All terms" : c); b.type = "button"; b.dataset.cat = c;
+  b.setAttribute("aria-pressed", c === cat ? "true" : "false");
+  b.addEventListener("click", () => { cat = c; document.querySelectorAll("#cats button").forEach(x => x.setAttribute("aria-pressed", x.dataset.cat === c ? "true" : "false")); render(); });
+  $("cats").appendChild(b);
+});
+function render(){
+  const words = $("q").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const list = $("list"); list.textContent = "";
+  const shown = TERMS.filter(t => (cat === "All" || t.c === cat) && words.every(w => (t.t + " " + t.d + " " + t.c).toLowerCase().includes(w)));
+  let letter = "", dl = null;
+  shown.forEach(t => {
+    const L = t.t[0].toUpperCase();
+    if (L !== letter){
+      letter = L;
+      const h = el("div", "letter"); h.appendChild(el("span", "", L)); h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); h.setAttribute("aria-label", L);
+      list.appendChild(h); dl = el("dl"); list.appendChild(dl);
+    }
+    const box = el("div", "term"); box.id = slug(t.t);
+    const dt = el("dt"); dt.appendChild(el("span", "", t.t)); dt.appendChild(el("span", "cat", t.c));
+    box.appendChild(dt); box.appendChild(el("dd", "", t.d));
+    if (t.r || t.see){
+      const ex = el("div", "extra");
+      if (t.r) ex.appendChild(el("span", "rule", (/[,]| to /.test(t.r) ? "Rules " : "Rule ") + t.r));
+      if (t.see){
+        const s = el("span", "", "See also: ");
+        t.see.forEach((name, i) => { const a = el("a", "", name); a.href = "#" + slug(name); a.addEventListener("click", e => { e.preventDefault(); go(name); }); s.appendChild(a); if (i < t.see.length - 1) s.appendChild(document.createTextNode(", ")); });
+        ex.appendChild(s);
+      }
+      box.appendChild(ex);
+    }
+    dl.appendChild(box);
+  });
+  $("empty").hidden = shown.length > 0;
+  $("count").textContent = shown.length === TERMS.length ? TERMS.length + " terms" : shown.length + " of " + TERMS.length + " terms";
+}
+function go(name){
+  // make sure the target is visible, then jump to it
+  const id = slug(name);
+  if (!document.getElementById(id)){ $("q").value = ""; cat = "All"; document.querySelectorAll("#cats button").forEach(x => x.setAttribute("aria-pressed", x.dataset.cat === "All" ? "true" : "false")); render(); }
+  history.replaceState(null, "", "#" + id);
+  const n = document.getElementById(id);
+  if (n){ document.querySelectorAll(".term").forEach(x => x.style.borderColor = ""); n.style.borderColor = "var(--accent)"; n.scrollIntoView({ block: "center" }); }
+}
+$("q").addEventListener("input", render);
+render();
+if (location.hash.length > 1){ const n = document.getElementById(location.hash.slice(1)); if (n) n.scrollIntoView({ block: "center" }); }
+</script>
+</body>
+</html>

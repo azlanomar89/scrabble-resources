@@ -123,7 +123,7 @@ body[data-audience="players"] .chip.players,body[data-audience="directors"] .chi
   </section>
 
   <section id="practice">
-    <div class="shelf-head"><h2>Practice</h2><p>Play in your browser, on a phone or a computer</p></div>
+    <div class="shelf-head"><h2>Practice and reference</h2><p>Use in your browser, on a phone or a computer</p></div>
     <div class="grid" id="practice-grid"></div>
   </section>
   <section id="printables">
@@ -172,7 +172,10 @@ const PRACTICE = [
     url:"anagram.html", label:"Play" },
   { name:"Rules trainer", letter:"R", points:1,
     text:"Table situations from tournament play: pick the correct ruling and see the WESPA rule number. A mixed scenario trainer, plus a four-question quiz for each rules video.",
-    url:"rules-quiz.html", label:"Start" }
+    url:"rules-quiz.html", label:"Start" },
+  { name:"Glossary", letter:"G", points:2,
+    text:"76 tournament Scrabble terms in plain words, from alphagram to zero-score turn, with the WESPA rule number where a rule applies. Searchable.",
+    url:"glossary.html", label:"Open" }
 ];
 const PRINTABLES = [
   { name:"Rules quick-reference card", file:"files/rules-quick-reference.pdf", save:"Scrabble-rules-quick-reference.pdf", preview:"thumbs/rules-quick-reference-card.jpg",
@@ -289,7 +292,7 @@ const practiceGrid = document.getElementById("practice-grid");
 PRACTICE.forEach(t => {
   const tile = el("div", { class:"tile", "aria-hidden":"true", text:t.letter }, []);
   tile.appendChild(el("small", { text:String(t.points) }));
-  practiceGrid.appendChild(el("article", { class:"card", "data-search":(t.name+" "+t.text+" practice game quiz trainer").toLowerCase() }, [
+  practiceGrid.appendChild(el("article", { class:"card", "data-search":(t.name+" "+t.text+" practice game quiz trainer glossary terms reference").toLowerCase() }, [
     el("div", { class:"top" }, [ tile, el("h3", { text:t.name }) ]),
     el("p", { text:t.text }),
     el("div", { class:"spacer" }),
