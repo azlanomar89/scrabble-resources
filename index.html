@@ -95,8 +95,8 @@ dialog::backdrop{background:rgba(8,14,24,.7)}
 .seg .count{color:var(--muted);font-size:.9rem;margin-left:4px}
 .who{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 9px;border:1.5px solid currentColor}
-.chip.players{color:var(--accent)}
-.chip.directors{color:var(--muted)}
+.chip{color:var(--muted)}
+body[data-audience="players"] .chip.players,body[data-audience="directors"] .chip.directors{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -414,6 +414,8 @@ function applyFilter(){
 function setAudience(a, fromHash){
   audience = (a === "players" || a === "directors") ? a : "all";
   segs.forEach(b => b.setAttribute("aria-pressed", b.dataset.who === audience ? "true" : "false"));
+  document.body.setAttribute("data-audience", audience);
+  try { sessionStorage.setItem("audience", audience); } catch(e){}
   if (!fromHash) history.replaceState(null, "", audience === "all" ? location.pathname + location.search : "#" + audience);
   applyFilter();
 }
@@ -421,7 +423,12 @@ segs.forEach(b => b.addEventListener("click", () => setAudience(b.dataset.who)))
 q.addEventListener("input", applyFilter);
 function fromHash(){ const h = location.hash.replace("#", ""); if (h === "players" || h === "directors" || h === "") setAudience(h, true); }
 window.addEventListener("hashchange", fromHash);
-setAudience(location.hash.replace("#", ""), true);
+{
+  const h = location.hash.replace("#", "");
+  let start = h;
+  if (h !== "players" && h !== "directors"){ try { start = sessionStorage.getItem("audience") || ""; } catch(e){ start = ""; } }
+  setAudience(start, true);
+}
 </script>
 </body>
 </html>
